@@ -38,7 +38,7 @@ export const run = async ({ getVersion, readJSON, release }) => {
     ghRepo: process.env.GITHUB_REPOSITORY,
     ghToken: process.env.GITHUB_TOKEN,
     ghAppId: process.env.GITHUB_APP_ID,
-    ghAppSecret: process.env.GITHUB_APP_SECRET,
+    ghAppPrivateKey: process.env.GITHUB_APP_PRIVATE_KEY,
     version,
     browserConfig,
     tagName,

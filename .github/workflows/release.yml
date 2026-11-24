@@ -70,5 +70,5 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         GITHUB_APP_ID: ${{ secrets.ORG_GH_APPID }}
-        GITHUB_APP_SECRET: ${{ secrets.ORG_GH_APPKEY }}
+        GITHUB_APP_PRIVATE_KEY: ${{ secrets.ORG_GH_APP_PRIVATE_KEY }}
         INPUT_RELEASE_TAG: ${{ github.event.inputs.release_tag }}
