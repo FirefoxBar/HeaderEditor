@@ -151,65 +151,6 @@ describe('Disable rule', () =>
     },
   ));
 
-describe('Remove Response Header', () =>
-  runTest(
-    ['edge_v2', 'chrome_v3', 'firefox_v2', 'firefox_v3'],
-    async browser => {
-      const { remove } = await saveRule(browser.popup, {
-        name: 'test remove request header',
-        ruleType: 'modifyReceiveHeader',
-        pattern: '^' + testServer,
-        matchType: 'regexp',
-        isFunction: false,
-        enable: true,
-        action: {
-          name: 'content-security-policy',
-          value: '_header_editor_remove_',
-        },
-      });
-
-      try {
-        const value = await getPageValue(browser.browser, 'csp.php');
-
-        assert.strictEqual(value, 'Executed');
-      } finally {
-        await remove();
-      }
-    },
-  ));
-
-describe('Modify Response Header', () =>
-  runTest(
-    ['edge_v2', 'chrome_v3', 'firefox_v2', 'firefox_v3'],
-    async browser => {
-      const key = String(Math.random()).replace('.', '');
-
-      const { remove } = await saveRule(browser.popup, {
-        name: 'test modify request header',
-        ruleType: 'modifyReceiveHeader',
-        pattern: '^' + testServer,
-        matchType: 'regexp',
-        isFunction: false,
-        enable: true,
-        action: {
-          name: 'content-security-policy',
-          value: `script-src 'self' 'nonce-${key}'`,
-        },
-      });
-
-      try {
-        const value = await getPageValue(
-          browser.browser,
-          'csp.php?nonce=' + key,
-        );
-
-        assert.strictEqual(value, key);
-      } finally {
-        await remove();
-      }
-    },
-  ));
-
 describe('Disable All', () =>
   runTest(
     ['edge_v2', 'chrome_v3', 'firefox_v2', 'firefox_v3'],

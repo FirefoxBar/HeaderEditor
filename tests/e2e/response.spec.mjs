@@ -8,6 +8,71 @@ import {
   testServer,
 } from './scripts/utils.mjs';
 
+describe('Remove Response Header', () =>
+  runTest(
+    ['edge_v2', 'chrome_v3', 'firefox_v2', 'firefox_v3'],
+    async browser => {
+      const { remove } = await saveRule(browser.popup, {
+        name: 'test remove request header',
+        ruleType: 'modifyReceiveHeader',
+        pattern: '^' + testServer,
+        matchType: 'regexp',
+        isFunction: false,
+        enable: true,
+        action: {
+          name: 'content-security-policy',
+          value: '_header_editor_remove_',
+        },
+      });
+
+      try {
+        const headers = await getResponseHeader(
+          browser.browser,
+          `${testServer}mock-header.php?content-security-policy=base`,
+        );
+
+        assert.strictEqual(headers['content-security-policy'], undefined);
+      } finally {
+        await remove();
+      }
+    },
+  ));
+
+describe('Modify Response Header', () =>
+  runTest(
+    ['edge_v2', 'chrome_v3', 'firefox_v2', 'firefox_v3'],
+    async browser => {
+      const key = String(Math.random()).replace('.', '');
+
+      const { remove } = await saveRule(browser.popup, {
+        name: 'test modify request header',
+        ruleType: 'modifyReceiveHeader',
+        pattern: '^' + testServer,
+        matchType: 'regexp',
+        isFunction: false,
+        enable: true,
+        action: {
+          name: 'content-security-policy',
+          value: `script-src 'self' 'nonce-${key}'`,
+        },
+      });
+
+      try {
+        const headers = await getResponseHeader(
+          browser.browser,
+          `${testServer}mock-header.php?content-security-policy=base`,
+        );
+
+        assert.strictEqual(
+          headers['content-security-policy'],
+          `script-src 'self' 'nonce-${key}'`,
+        );
+      } finally {
+        await remove();
+      }
+    },
+  ));
+
 describe('Redirect at response', () =>
   runTest(
     ['edge_v2', 'chrome_v3', 'firefox_v2', 'firefox_v3'],
@@ -201,8 +266,8 @@ describe('Modify Response - Custom Function', () =>
   }));
 
 // 以下用例使用新格式 headerItems；上面用 action 的用例保留，
-// 用于覆盖旧规则的兼容升级路径。响应头重复值的读取依赖 CDP 的合并结果，
-// 因此只在 Chromium 系浏览器上断言“原值是否保留”。
+// 用于覆盖旧规则的兼容升级路径。响应头通过页面上下文的同源 fetch 读取，
+// 这样能看到扩展修改后的值（CDP 的 resp.headers() 只能看到原始网络头）。
 describe('Modify Response Header - headerItems', () =>
   runTest(['edge_v2', 'chrome_v3'], async browser => {
     const key = String(Math.random()).replace('.', '');
@@ -225,7 +290,10 @@ describe('Modify Response Header - headerItems', () =>
     });
 
     try {
-      const headers = await getResponseHeader(browser.browser, 'x-test=base');
+      const headers = await getResponseHeader(
+        browser.browser,
+        `${testServer}mock-header.php?x-test=base`,
+      );
 
       // set 会替换掉原有的同名头，而不是追加
       assert.strictEqual(headers['x-test'], key);
@@ -256,7 +324,10 @@ describe('Append Response Header - headerItems', () =>
     });
 
     try {
-      const headers = await getResponseHeader(browser.browser, 'x-test=base');
+      const headers = await getResponseHeader(
+        browser.browser,
+        `${testServer}mock-header.php?x-test=base`,
+      );
       const value = headers['x-test'] || '';
 
       assert.ok(value.includes('base'), 'original value should be kept');
@@ -274,7 +345,7 @@ describe('Remove Response Header - headerItems', () =>
         name: 'test remove response header',
         ruleType: 'modifyReceiveHeader',
         condition: {
-          urlPrefix: `${testServer}csp.php`,
+          urlPrefix: `${testServer}mock-header.php`,
         },
         isFunction: false,
         enable: true,
@@ -288,9 +359,12 @@ describe('Remove Response Header - headerItems', () =>
       });
 
       try {
-        const value = await getPageValue(browser.browser, 'csp.php');
+        const headers = await getResponseHeader(
+          browser.browser,
+          `${testServer}mock-header.php?content-security-policy=base`,
+        );
 
-        assert.strictEqual(value, 'Executed');
+        assert.strictEqual(headers['content-security-policy'], undefined);
       } finally {
         await remove();
       }

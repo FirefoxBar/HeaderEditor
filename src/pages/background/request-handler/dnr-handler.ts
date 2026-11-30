@@ -8,6 +8,7 @@ import {
   TABLE_NAMES,
 } from '@/share/core/constant';
 import emitter from '@/share/core/emitter';
+import { foldHeaderItems } from '@/share/core/header-plan';
 import logger from '@/share/core/logger';
 import { prefs } from '@/share/core/prefs';
 import {
@@ -186,7 +187,8 @@ function createDNR(rule: Rule, id: number) {
         ? 'requestHeaders'
         : 'responseHeaders';
     // append 的合法性已在保存时校验，运行器不再二次检查
-    const headers = rule.headerItems
+    // DNR 不保证同一规则内多个同名头的操作顺序，先折叠成确定语义
+    const headers = foldHeaderItems(rule.headerItems)
       .filter(item => Boolean(item.name))
       .map(createHeaderItem);
     if (headers.length > 0) {

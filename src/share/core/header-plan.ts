@@ -137,3 +137,48 @@ export function applyHeaderPlan<T extends MutableHeader>(
     }
   }
 }
+
+/**
+ * 把头操作折叠成 DNR 可以直接消费的形式：每个头名最多一条 set/remove，
+ * 其余同名的 append 值保留。
+ *
+ * DNR 不保证同一条规则内多个同头名操作的覆盖顺序（Chrome/Firefox 实际
+ * 保留第一个 set），因此必须先折叠成与 header-plan 一致的语义再交给 DNR。
+ */
+export function foldHeaderItems(items: HeaderItem[]): HeaderItem[] {
+  const plan = createHeaderPlan();
+  addHeaderOps(plan, items);
+
+  const result: HeaderItem[] = [];
+  const list = plan.list;
+  for (let i = 0; i < list.length; i++) {
+    const entry = list[i];
+    if (entry.mode === MODE_REMOVE) {
+      result.push({ name: entry.name, value: '', operation: 'remove' });
+      continue;
+    }
+    if (entry.mode === MODE_REPLACE) {
+      result.push({
+        name: entry.name,
+        value: entry.values[0],
+        operation: 'set',
+      });
+      for (let j = 1; j < entry.values.length; j++) {
+        result.push({
+          name: entry.name,
+          value: entry.values[j],
+          operation: 'append',
+        });
+      }
+      continue;
+    }
+    for (let j = 0; j < entry.values.length; j++) {
+      result.push({
+        name: entry.name,
+        value: entry.values[j],
+        operation: 'append',
+      });
+    }
+  }
+  return result;
+}

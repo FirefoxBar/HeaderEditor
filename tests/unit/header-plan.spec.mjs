@@ -3,6 +3,7 @@ import {
   addHeaderOps,
   applyHeaderPlan,
   createHeaderPlan,
+  foldHeaderItems,
 } from '@/share/core/header-plan';
 
 const set = (name, value) => ({ name, value, operation: 'set' });
@@ -174,6 +175,47 @@ describe('header-plan', () => {
       applyHeaderPlan(headers, plan);
       assert.strictEqual(headers.length, 1);
       assert.deepStrictEqual(headers[0], { name: 'a', value: 'x' });
+    });
+  });
+
+  describe('foldHeaderItems', () => {
+    it('keeps only the last set for duplicate header names', () => {
+      assert.deepStrictEqual(
+        foldHeaderItems([set('x-a', '1'), set('x-a', '2')]),
+        [set('x-a', '2')],
+      );
+    });
+
+    it('remove overrides earlier operations on the same header', () => {
+      assert.deepStrictEqual(
+        foldHeaderItems([set('x-a', '1'), append('x-a', '2'), remove('x-a')]),
+        [remove('x-a')],
+      );
+    });
+
+    it('append after remove becomes a set', () => {
+      assert.deepStrictEqual(
+        foldHeaderItems([remove('x-a'), append('x-a', '2')]),
+        [set('x-a', '2')],
+      );
+    });
+
+    it('set followed by append keeps both values in order', () => {
+      assert.deepStrictEqual(
+        foldHeaderItems([set('x-a', '1'), append('x-a', '2')]),
+        [set('x-a', '1'), append('x-a', '2')],
+      );
+    });
+
+    it('preserves case-insensitive folding and distinct headers', () => {
+      assert.deepStrictEqual(
+        foldHeaderItems([
+          set('X-A', '1'),
+          append('x-a', '2'),
+          append('x-b', '3'),
+        ]),
+        [set('x-a', '1'), append('x-a', '2'), append('x-b', '3')],
+      );
     });
   });
 });

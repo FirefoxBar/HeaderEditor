@@ -305,15 +305,26 @@ export async function getQuery(browser, rawQuery) {
   return JSON.parse(value);
 }
 
-export async function getResponseHeader(browser, defaultHeader) {
+/**
+ * 在页面上下文用同源 fetch 读取响应头。
+ *
+ * 不能用 Puppeteer 的 resp.headers()：那是 CDP 的 Network.responseReceived，
+ * 只包含网络层原始头，看不到 webRequest / DNR 修改过的响应头。
+ * 页面 JS 的 fetch 拿到的是扩展处理之后的头，同源请求也不会被 CORS 过滤。
+ */
+export async function getResponseHeader(browser, url) {
   const page = await browser.newPage();
-  const u = new URLSearchParams(defaultHeader);
-  return new Promise(resolve => {
-    page
-      .waitForResponse(resp => resp.url().includes('mock-header.php'))
-      .then(resp => {
-        resolve(resp.headers());
+  try {
+    await page.goto(`${testServer}health-check.php`);
+    return await page.evaluate(async target => {
+      const res = await fetch(target);
+      const headers = {};
+      res.headers.forEach((value, key) => {
+        headers[key] = value;
       });
-    page.goto(`${testServer}mock-header.php?${u.toString()}`);
-  });
+      return headers;
+    }, url);
+  } finally {
+    await page.close();
+  }
 }
