@@ -17,7 +17,7 @@ import { withErrorBoundary } from '@/share/components/error-boundary';
 import { t } from '@/share/core/browser';
 import { RULE_TYPE } from '@/share/core/constant';
 import { prefs } from '@/share/core/prefs';
-import { isIgnoreCase } from '@/share/core/rule-utils';
+import { getInvalidAppendHeaders, isIgnoreCase } from '@/share/core/rule-utils';
 import type { Rule } from '@/share/core/types';
 import { isModifyHeaderRule, isRedirectRule } from '@/share/core/utils';
 import Api from '@/share/pages/api';
@@ -141,11 +141,17 @@ const Edit = ({ visible, rule: ruleProp, onClose }: EditProps) => {
           throw new Error(t('redirect_empty'));
         }
         if (isModifyHeaderRule(rule.ruleType)) {
-          const validateValue = Object.entries(rule.headers || {}).filter(
-            ([k]) => Boolean(k),
+          const validateValue = (rule.headerItems || []).filter(item =>
+            Boolean(item.name),
           );
           if (validateValue.length === 0) {
             throw new Error(t('header_empty'));
+          }
+          const invalidAppendHeaders = getInvalidAppendHeaders(rule);
+          if (invalidAppendHeaders.length > 0) {
+            throw new Error(
+              t('header_append_not_allowed', invalidAppendHeaders.join(', ')),
+            );
           }
         }
       }

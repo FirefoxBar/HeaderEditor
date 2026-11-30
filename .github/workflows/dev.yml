@@ -65,6 +65,14 @@ jobs:
       run: pnpm i --frozen-lockfile
     - name: Test unit tests
       run: npm run test:unit
+    - name: Benchmark header plan
+      run: npm run bench:header -- --json temp/bench/header-plan.json | tee -a "$GITHUB_STEP_SUMMARY"
+    - name: Upload benchmark result
+      uses: actions/upload-artifact@v7
+      with:
+        name: bench-header-plan
+        retention-days: 7
+        path: temp/bench/header-plan.json
 
   build:
     needs: check_changes

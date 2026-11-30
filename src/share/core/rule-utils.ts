@@ -1,15 +1,20 @@
 import { getBrowserVersion } from './browser';
 import { IS_FIREFOX } from './build-inject-constant';
 import {
+  ALLOW_APPEND_REQUEST_HEADERS,
   IS_MATCH,
   RULE_MATCH_TYPE,
+  RULE_REMOVE_MARK,
   RULE_TYPE,
   TABLE_NAMES_ARR,
 } from './constant';
 import { compileCondition, matchCondition } from './header-matcher';
 import type {
   BasicRule,
+  HeaderItem,
+  HeaderOperation,
   InitdRule,
+  RULE_ACTION,
   RULE_ACTION_OBJ,
   Rule,
   RuleFilterOptions,
@@ -34,6 +39,92 @@ export function isSupportHeaderMatch() {
  */
 export function isIgnoreCase(rule: Pick<BasicRule, 'condition'>): boolean {
   return rule.condition?.ignoreCase !== false;
+}
+
+function getHeaderOperation(operation: unknown): HeaderOperation {
+  if (operation === 'append' || operation === 'remove') {
+    return operation;
+  }
+  return 'set';
+}
+
+function createHeaderItem(
+  name: unknown,
+  value: unknown,
+  operation?: HeaderOperation,
+): HeaderItem {
+  const finalOperation =
+    operation ??
+    (value === RULE_REMOVE_MARK ? 'remove' : ('set' as HeaderOperation));
+  return {
+    name: String(name ?? '').toLowerCase(),
+    value: finalOperation === 'remove' ? '' : String(value ?? ''),
+    operation: finalOperation,
+  };
+}
+
+/**
+ * 把旧对象格式或新数组格式统一成 HeaderItem[]。
+ * 仅用于升级/导入，运行时与 UI 应直接使用 BasicRule.headerItems。
+ */
+export function normalizeHeaderItems(
+  headers: Record<string, string> | Array<Partial<HeaderItem>>,
+): HeaderItem[] {
+  const result: HeaderItem[] = [];
+  if (Array.isArray(headers)) {
+    for (const item of headers) {
+      if (!item || typeof item.name !== 'string' || !item.name) {
+        continue;
+      }
+      result.push(
+        createHeaderItem(
+          item.name,
+          item.value,
+          typeof item.operation === 'undefined'
+            ? undefined
+            : getHeaderOperation(item.operation),
+        ),
+      );
+    }
+    return result;
+  }
+
+  for (const [name, value] of Object.entries(headers)) {
+    if (!name) {
+      continue;
+    }
+    result.push(createHeaderItem(name, value));
+  }
+  return result;
+}
+
+export function isAppendHeaderAllowed(
+  ruleType: RULE_TYPE,
+  headerName: string,
+): boolean {
+  if (ruleType !== RULE_TYPE.MODIFY_SEND_HEADER) {
+    return true;
+  }
+  return ALLOW_APPEND_REQUEST_HEADERS.includes(headerName.toLowerCase());
+}
+
+export function getInvalidAppendHeaders(
+  rule: Pick<BasicRule, 'ruleType' | 'headerItems'>,
+): string[] {
+  if (rule.ruleType !== RULE_TYPE.MODIFY_SEND_HEADER || !rule.headerItems) {
+    return [];
+  }
+  const result = new Set<string>();
+  for (const item of rule.headerItems) {
+    if (
+      item.operation === 'append' &&
+      item.name &&
+      !isAppendHeaderAllowed(rule.ruleType, item.name)
+    ) {
+      result.add(item.name);
+    }
+  }
+  return Array.from(result);
 }
 
 /** 生成 JS RegExp 的 flags：正则需要 g 才能用于 replaceAll */
@@ -162,20 +253,24 @@ export function fromJson(str: string) {
   const list: { [key: string]: Rule[] } = JSON.parse(str);
   TABLE_NAMES_ARR.forEach(e => {
     if (list[e]) {
-      list[e].map((ee: BasicRule) => {
+      list[e] = list[e].map((ee: OldRule) => {
         delete (ee as any).id;
-        return upgradeRuleFormat(ee);
+        return upgradeRuleFormat(ee) as Rule;
       });
     }
   });
   return list;
 }
 
-interface OldRule extends BasicRule {
+export interface OldRule extends Partial<BasicRule> {
   type?: RULE_MATCH_TYPE;
+  /** @deprecated 旧格式，仅用于升级 */
+  headers?: Record<string, string> | Array<Partial<HeaderItem>>;
+  /** @deprecated 旧格式，仅用于升级 */
+  action?: RULE_ACTION;
 }
 
-export function upgradeRuleFormat(s: OldRule) {
+export function upgradeRuleFormat<T extends OldRule>(s: T): T {
   if (typeof s.matchType === 'undefined' && s.type) {
     s.matchType = s.type;
     delete s.type;
@@ -186,28 +281,19 @@ export function upgradeRuleFormat(s: OldRule) {
 
   s.enable = typeof s.enable === 'undefined' ? true : Boolean(s.enable);
 
-  if (
-    (s.ruleType === 'modifySendHeader' ||
-      s.ruleType === 'modifyReceiveHeader') &&
-    !s.isFunction
-  ) {
-    if (!s.headers && typeof s.action === 'object') {
-      const { name, value } = s.action as RULE_ACTION_OBJ;
-      s.headers = {
-        [name]: value,
-      };
-    }
-    delete s.action;
+  if (s.headerItems) {
+    s.headerItems = normalizeHeaderItems(s.headerItems);
+  } else if (s.headers) {
+    s.headerItems = normalizeHeaderItems(s.headers);
+  } else if (typeof s.action === 'object') {
+    const { name, value } = s.action as RULE_ACTION_OBJ;
+    s.headerItems = normalizeHeaderItems({
+      [name]: value,
+    });
   }
 
-  if (typeof s.headers === 'object') {
-    s.headers = Object.fromEntries(
-      Object.entries(s.headers).map(([key, value]) => [
-        key.toLowerCase(),
-        value,
-      ]),
-    );
-  }
+  delete s.headers;
+  delete s.action;
 
   if (!s.condition) {
     s.condition = {};

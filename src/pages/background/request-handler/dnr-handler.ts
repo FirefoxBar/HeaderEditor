@@ -4,7 +4,6 @@ import { t } from '@/share/core/browser';
 import {
   ALL_RESOURCE_TYPES,
   RULE_MATCH_TYPE,
-  RULE_REMOVE_MARK,
   RULE_TYPE,
   TABLE_NAMES,
 } from '@/share/core/constant';
@@ -17,7 +16,7 @@ import {
   isSupportHeaderMatch,
 } from '@/share/core/rule-utils';
 import SessionMessage from '@/share/core/session-message';
-import type { InitdRule, RULE_ACTION_OBJ, Rule } from '@/share/core/types';
+import type { HeaderItem, InitdRule, Rule } from '@/share/core/types';
 import {
   getTableName,
   isModifyHeaderRule,
@@ -164,15 +163,10 @@ function createDNR(rule: Rule, id: number) {
   }
 
   const createHeaderItem = (
-    header: string,
-    value: any,
+    item: HeaderItem,
   ): DeclarativeNetRequest.RuleActionResponseHeadersItemType => {
-    if (
-      value === RULE_REMOVE_MARK ||
-      value === '' ||
-      value === null ||
-      typeof value === 'undefined'
-    ) {
+    const header = item.name.toLowerCase();
+    if (item.operation === 'remove') {
       return {
         header,
         operation: 'remove',
@@ -180,24 +174,23 @@ function createDNR(rule: Rule, id: number) {
     }
     return {
       header,
-      operation: 'set',
-      value: String(value),
+      operation: item.operation === 'append' ? 'append' : 'set',
+      value: item.value,
     };
   };
 
-  if (isModifyHeaderRule(rule.ruleType)) {
+  if (isModifyHeaderRule(rule.ruleType) && isValidArray(rule.headerItems)) {
     res.action.type = 'modifyHeaders';
     const key =
       rule.ruleType === RULE_TYPE.MODIFY_SEND_HEADER
         ? 'requestHeaders'
         : 'responseHeaders';
-    if (rule.headers) {
-      res.action[key] = Object.keys(rule.headers).map(headerKey =>
-        createHeaderItem(headerKey, rule.headers![headerKey]),
-      );
-    } else if (typeof rule.action === 'object') {
-      const action = rule.action as RULE_ACTION_OBJ;
-      res.action[key] = [createHeaderItem(action.name, action.value)];
+    // append 的合法性已在保存时校验，运行器不再二次检查
+    const headers = rule.headerItems
+      .filter(item => Boolean(item.name))
+      .map(createHeaderItem);
+    if (headers.length > 0) {
+      res.action[key] = headers;
     }
   }
 
@@ -295,17 +288,18 @@ class DNRRequestHandler {
     const addRules: DNRRule[] = [];
     const toRemove: number[] = [];
     allRules.forEach(rule => {
+      // 注意：session rule 的 id 带表偏移，删除时也必须用带偏移的 id
+      const ruleId = getRuleId(rule.id, undefined, rule.ruleType);
       if (rule._runner !== 'dnr') {
-        // rule exists, but need to remove
-        if (current.has(rule.id)) {
-          toRemove.push(rule.id);
+        // 规则改用 web_request 了，可能还残留着 DNR 规则
+        if (current.has(ruleId)) {
+          toRemove.push(ruleId);
         }
         return;
       }
-      const ruleId = getRuleId(rule.id, undefined, rule.ruleType);
       if (current.has(ruleId)) {
         if (!rule.enable) {
-          toRemove.push(rule.id);
+          toRemove.push(ruleId);
           return;
         }
         // rule exists

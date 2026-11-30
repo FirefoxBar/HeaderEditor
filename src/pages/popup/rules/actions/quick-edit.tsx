@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import HeaderField from '@/share/components/header-field';
 import Modal from '@/share/components/modal';
 import { t } from '@/share/core/browser';
+import { getInvalidAppendHeaders } from '@/share/core/rule-utils';
 import { isModifyHeaderRule, isRedirectRule } from '@/share/core/utils';
 import Api from '@/share/pages/api';
 import { Toast } from '@/share/pages/toast';
@@ -36,27 +37,29 @@ export const quickEditAction: RuleAction = {
     }
 
     if (isModifyHeaderRule(newRule.ruleType)) {
-      const defaultValue = Object.entries(newRule.headers || {}).map(
-        ([name, value]) => ({
-          name,
-          value,
-        }),
-      );
+      const defaultValue = (newRule.headerItems || []).map(item => ({
+        ...item,
+        operation: item.operation || 'set',
+      }));
       content = (
         <Form
           initValues={{ header: defaultValue }}
           onValueChange={({ header }) =>
-            (newRule.headers = Object.fromEntries(
-              header
-                .filter((x: any) => Boolean(x.name))
-                .map((x: any) => [x.name, x.value]),
-            ))
+            (newRule.headerItems = (header || [])
+              .filter((x: any) => Boolean(x.name))
+              .map((x: any) => ({
+                name: x.name,
+                value: x.operation === 'remove' ? '' : x.value,
+                operation: x.operation || 'set',
+              })))
           }
         >
           <HeaderField
             field="header"
             type={undefined}
             size="small"
+            showOperation
+            ruleType={newRule.ruleType}
             className={css`
             .name-input {
               max-width: 28%;
@@ -79,11 +82,18 @@ export const quickEditAction: RuleAction = {
           return;
         }
         if (isModifyHeaderRule(newRule.ruleType)) {
-          const validateValue = Object.entries(newRule.headers || {}).filter(
-            ([k]) => Boolean(k),
+          const validateValue = (newRule.headerItems || []).filter(item =>
+            Boolean(item.name),
           );
           if (validateValue.length === 0) {
             Toast().error(t('header_empty'));
+            return;
+          }
+          const invalidAppendHeaders = getInvalidAppendHeaders(newRule);
+          if (invalidAppendHeaders.length > 0) {
+            Toast().error(
+              t('header_append_not_allowed', invalidAppendHeaders.join(', ')),
+            );
             return;
           }
         }

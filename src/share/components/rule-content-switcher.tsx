@@ -13,7 +13,7 @@ import { useLatest } from 'ahooks';
 import { type FC, useMemo } from 'react';
 import { t } from '@/share/core/browser';
 import type { RULE_TYPE } from '@/share/core/constant';
-import type { Rule } from '@/share/core/types';
+import type { HeaderItem, Rule } from '@/share/core/types';
 import {
   getVirtualKey,
   isModifyHeaderRule,
@@ -27,17 +27,14 @@ import { tagList } from '../pages/styles';
 import HeaderField from './header-field';
 import Modal from './modal';
 
-interface HeaderValueItem {
-  name: string;
-  value: string;
-}
 interface RuleContentSwitcherEditProps {
   isHeader: boolean;
-  initValue: Array<string | Array<HeaderValueItem>>;
-  onChange: (v: Array<string | Array<HeaderValueItem>>) => void;
+  ruleType: RULE_TYPE;
+  initValue: Array<string | HeaderItem[]>;
+  onChange: (v: Array<string | HeaderItem[]>) => void;
 }
 const RuleContentSwitcherEdit: FC<RuleContentSwitcherEditProps> = props => {
-  const { initValue = [''], onChange, isHeader } = props;
+  const { initValue = [''], onChange, isHeader, ruleType } = props;
 
   const basicStyle = css`
     display: flex;
@@ -75,7 +72,11 @@ const RuleContentSwitcherEdit: FC<RuleContentSwitcherEditProps> = props => {
             {arrayFields.map(({ key, field, remove }) => (
               <Space key={key}>
                 {isHeader ? (
-                  <HeaderField field={field} />
+                  <HeaderField
+                    field={field}
+                    showOperation
+                    ruleType={ruleType}
+                  />
                 ) : (
                   <Form.Input field={field} noLabel />
                 )}
@@ -139,13 +140,14 @@ const RuleContentSwitcher: FC<RuleContentSwitcherProps> = props => {
 
   const newestRule = useLatest(rule);
   const key = useMemo(() => getVirtualKey(rule), [rule]);
-  const { value, setValue } = useStorage<
-    Array<string | Record<string, string>>
-  >(`rule_switch_${key}`, []);
+  const { value, setValue } = useStorage<Array<string | HeaderItem[]>>(
+    `rule_switch_${key}`,
+    [],
+  );
+
+  const isHeader = useMemo(() => isModifyHeaderRule(rule.ruleType), [rule]);
 
   const menu = useMemo(() => {
-    const isHeader = isModifyHeaderRule(rule.ruleType);
-
     if ((!isHeader && !isRedirectRule(rule.ruleType)) || rule.isFunction) {
       return [];
     }
@@ -161,77 +163,46 @@ const RuleContentSwitcher: FC<RuleContentSwitcherProps> = props => {
       }
     };
 
-    const getCommonHeaderKey = () => {
-      if (!isValidArray(value)) {
-        return;
-      }
-      let k: string | undefined;
-      for (const item of value) {
-        if (typeof item !== 'object') {
-          return;
-        }
-        const keys = Object.keys(item);
-        if (keys.length === 1) {
-          if (!k) k = keys[0];
-          if (k !== keys[0]) {
-            return;
-          }
-        } else {
-          return;
-        }
-      }
-      return k;
-    };
-
-    const commonKey = getCommonHeaderKey();
+    const renderHeaderItems = (items: HeaderItem[]) => (
+      <div className={tagList}>
+        {items.map((item, index) => {
+          const operation = item.operation || 'set';
+          const text =
+            operation === 'set'
+              ? `${item.name}: ${item.value}`
+              : `${t(`header_operation_${operation}`)}: ${item.name}${operation === 'append' ? `: ${item.value}` : ''}`;
+          return (
+            <Tag
+              color="grey"
+              key={`${item.name}-${index}`}
+              size="small"
+              shape="circle"
+            >
+              <div className="item-tag" title={text}>
+                {text}
+              </div>
+            </Tag>
+          );
+        })}
+      </div>
+    );
 
     const result: DropdownProps['menu'] = [];
 
-    if (commonKey) {
-      result.push({
-        node: 'title',
-        name: commonKey,
-      });
-    }
-
     if (isValidArray(value)) {
       value.forEach(x => {
-        let content: any = null;
-
-        if (typeof x === 'string') {
-          content = x;
-        }
-
-        const itemKeys = Object.keys(x);
-        if (commonKey && typeof x === 'object') {
-          content = x[commonKey];
-        }
-
-        if (typeof x === 'object' && !content) {
-          content = (
-            <div className={tagList}>
-              {itemKeys.map(k => (
-                <Tag color="grey" key={k} size="small" shape="circle">
-                  <div className="item-tag" title={`${k}: ${x[k]}`}>
-                    <span className="key">{k}</span>
-                    <span className="sp">:</span>
-                    <span className="value">{x[k]}</span>
-                  </div>
-                </Tag>
-              ))}
-            </div>
-          );
-        }
+        // name 可以是 ReactNode，Semi 的类型未覆盖，这里保持宽松
+        const content: any = Array.isArray(x) ? renderHeaderItems(x) : x;
 
         result.push({
           node: 'item',
           name: content,
           onClick: () => {
             if (isHeader) {
-              updateRule('headers', x);
+              updateRule('headerItems', x);
             }
             if (isRedirectRule(rule.ruleType)) {
-              updateRule('action', x);
+              updateRule('to', x);
             }
           },
         });
@@ -255,8 +226,13 @@ const RuleContentSwitcher: FC<RuleContentSwitcherProps> = props => {
         onClick: () => {
           let currentValue: any = [...value];
           if (isHeader) {
-            currentValue = currentValue.map((x: any) =>
-              Object.entries(x).map(([name, v]) => ({ name, value: v })),
+            currentValue = currentValue.map((items: any) =>
+              Array.isArray(items)
+                ? items.map((item: HeaderItem) => ({
+                    ...item,
+                    operation: item.operation || 'set',
+                  }))
+                : [],
             );
           }
           Modal.info({
@@ -265,6 +241,7 @@ const RuleContentSwitcher: FC<RuleContentSwitcherProps> = props => {
             content: (
               <RuleContentSwitcherEdit
                 isHeader={isHeader}
+                ruleType={type}
                 initValue={currentValue}
                 onChange={v => (currentValue = v)}
               />
@@ -272,14 +249,14 @@ const RuleContentSwitcher: FC<RuleContentSwitcherProps> = props => {
             onOk: () => {
               let finalValue = currentValue.filter((x: any) => Boolean(x));
               if (isHeader) {
-                finalValue = (
-                  currentValue as Array<Array<HeaderValueItem>>
-                ).map(item =>
-                  Object.fromEntries(
-                    item
-                      .filter((x: HeaderValueItem) => Boolean(x.name))
-                      .map(({ name, value }) => [name, value]),
-                  ),
+                finalValue = (currentValue as HeaderItem[][]).map(items =>
+                  (items || [])
+                    .filter((x: HeaderItem) => Boolean(x.name))
+                    .map((x: HeaderItem) => ({
+                      name: x.name,
+                      value: x.operation === 'remove' ? '' : x.value,
+                      operation: x.operation || 'set',
+                    })),
                 );
               }
               setValue(finalValue);
@@ -290,7 +267,7 @@ const RuleContentSwitcher: FC<RuleContentSwitcherProps> = props => {
     }
 
     return result;
-  }, [add, value]);
+  }, [add, value, isHeader]);
 
   if (menu.length === 0) {
     return null;

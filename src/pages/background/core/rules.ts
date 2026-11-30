@@ -19,12 +19,7 @@ import {
 } from '@/share/core/rule-utils';
 import SessionMessage from '@/share/core/session-message';
 import { getLocal } from '@/share/core/storage';
-import type {
-  InitdRule,
-  RULE_ACTION_OBJ,
-  Rule,
-  RuleFilterOptions,
-} from '@/share/core/types';
+import type { InitdRule, Rule, RuleFilterOptions } from '@/share/core/types';
 import {
   getTableName,
   getVirtualKey,
@@ -148,11 +143,7 @@ function saveRuleHistory(rule: Rule) {
       writeValue = rule.to || '';
     }
     if (isModifyHeaderRule(rule.ruleType)) {
-      if (rule.headers) {
-        writeValue = rule.headers;
-      } else {
-        writeValue = (rule.action as RULE_ACTION_OBJ).value;
-      }
+      writeValue = rule.headerItems;
     }
     if (!writeValue) {
       return;

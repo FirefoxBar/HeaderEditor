@@ -253,8 +253,25 @@
   "headerValue": {
     "message": "头内容"
   },
+  "header_append_not_allowed": {
+    "message": "以下请求头不允许使用追加：$1",
+    "placeholders": {
+      "headers": {
+        "content": "$1"
+      }
+    }
+  },
   "header_empty": {
     "message": "头名称不能为空"
+  },
+  "header_operation_append": {
+    "message": "追加"
+  },
+  "header_operation_remove": {
+    "message": "删除"
+  },
+  "header_operation_set": {
+    "message": "修改"
   },
   "height": {
     "message": "高度"

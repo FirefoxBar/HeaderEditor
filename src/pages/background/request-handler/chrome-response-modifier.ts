@@ -1,11 +1,12 @@
 import browser from 'webextension-polyfill';
 import type { DeclarativeNetRequest } from 'webextension-polyfill/namespaces/declarativeNetRequest';
-import {
-  RULE_REMOVE_MARK,
-  RULE_TYPE,
-  TABLE_NAMES,
-} from '@/share/core/constant';
+import { RULE_TYPE, TABLE_NAMES } from '@/share/core/constant';
 import emitter from '@/share/core/emitter';
+import {
+  addHeaderOps,
+  applyHeaderPlan,
+  createHeaderPlan,
+} from '@/share/core/header-plan';
 import logger from '@/share/core/logger';
 import { prefs } from '@/share/core/prefs';
 import type { InitdRule, Rule } from '@/share/core/types';
@@ -52,6 +53,8 @@ class ChromeResponseModifier {
   private isEnabled = false;
   private stage = 'Request';
   private rules: InitdRule[] = [];
+  private hasFunction = false;
+  private hasHeaderItems = false;
   private attached = new Set<number>();
   private fetchEnabled = new Set<number>();
   private pendingTabIds = new Set<number>();
@@ -85,6 +88,10 @@ class ChromeResponseModifier {
       type: RULE_TYPE.MODIFY_RECV_BODY,
     });
     this.rules = isValidArray(rules) ? rules : [];
+    this.hasFunction = this.rules.some(item => item.isFunction);
+    this.hasHeaderItems = this.rules.some(
+      item => item.headerItems && item.headerItems.length > 0,
+    );
     this.checkEnable();
     this.checkStage();
   }
@@ -306,11 +313,12 @@ class ChromeResponseModifier {
           requestId,
         });
       }
-      const newHeaders: Record<string, string> = {};
-      const hasFunc = this.rules.some(item => item.isFunction);
+      // 响应头由 web-request-handler 负责时，这里不再构建计划
+      const plan =
+        !ENABLE_WEB_REQUEST && this.hasHeaderItems ? createHeaderPlan() : null;
       let finalBody: string | Uint8Array | undefined;
       let resp: any;
-      if (hasFunc) {
+      if (this.hasFunction) {
         resp = await debuggerAPI.sendCommand(source, 'Fetch.getResponseBody', {
           requestId,
         });
@@ -331,8 +339,8 @@ class ChromeResponseModifier {
             finalBody = resp?.body;
           }
         }
-        if (rule.headers) {
-          Object.assign(newHeaders, rule.headers);
+        if (plan && rule.headerItems) {
+          addHeaderOps(plan, rule.headerItems);
         }
         if (rule.isFunction) {
           const body = rule._func(finalBody, detailObj, util);
@@ -347,20 +355,9 @@ class ChromeResponseModifier {
         }
       }
       const finalHeaders = responseHeaders || [];
-      if (!ENABLE_WEB_REQUEST) {
-        for (let i = 0; i < finalHeaders.length; i++) {
-          const name = finalHeaders[i].name.toLowerCase();
-          if (newHeaders[name] === undefined) {
-            continue;
-          }
-          if (newHeaders[name] === RULE_REMOVE_MARK) {
-            finalHeaders.splice(i, 1);
-            i--;
-          } else {
-            finalHeaders[i].value = newHeaders[name];
-          }
-          delete newHeaders[name];
-        }
+      if (plan) {
+        // 一次折叠 + 一次扫描
+        applyHeaderPlan(finalHeaders, plan);
       }
       let body: string | undefined;
       if (finalBody) {

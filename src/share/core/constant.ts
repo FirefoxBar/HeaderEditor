@@ -81,6 +81,32 @@ export enum EVENTs {
   RULE_DELETE = 'rule_delete',
 }
 
+// @see https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest#header_modification
+// @see https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/declarativeNetRequest/ModifyHeaderInfo#header_limits
+export const ALLOW_APPEND_REQUEST_HEADERS = [
+  'accept',
+  'accept-encoding',
+  'accept-language',
+  'access-control-request-headers',
+  'cache-control',
+  'connection',
+  'content-language',
+  'cookie',
+  'forwarded',
+  'if-match',
+  'if-none-match',
+  'keep-alive',
+  'range',
+  'te',
+  'trailer',
+  'transfer-encoding',
+  'upgrade',
+  'user-agent',
+  'via',
+  'want-digest',
+  'x-forwarded-for',
+];
+
 export const ALL_RESOURCE_TYPES: DeclarativeNetRequest.ResourceType[] = (() => {
   const baseList: DeclarativeNetRequest.ResourceType[] = [
     'main_frame',

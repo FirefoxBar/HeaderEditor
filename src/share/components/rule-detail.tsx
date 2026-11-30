@@ -165,11 +165,21 @@ const RuleDetail = (props: RuleDetailProps) => {
           key: t(isSendHeader ? 'request_headers' : 'response_headers'),
           value: (
             <div className={tagList}>
-              {Object.keys(rule.headers || {}).map(k => (
-                <Tag color="grey" key={k} size="small" shape="circle">
-                  {k}: {rule.headers![k]}
-                </Tag>
-              ))}
+              {(rule.headerItems || []).map((item, index) => {
+                const operation = item.operation || 'set';
+                return (
+                  <Tag
+                    color="grey"
+                    key={`${item.name}-${operation}-${index}`}
+                    size="small"
+                    shape="circle"
+                  >
+                    {operation === 'set'
+                      ? `${item.name}: ${item.value}`
+                      : `${t(`header_operation_${operation}`)}: ${item.name}${operation === 'append' ? `: ${item.value}` : ''}`}
+                  </Tag>
+                );
+              })}
             </div>
           ),
         }

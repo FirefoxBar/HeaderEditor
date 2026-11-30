@@ -252,12 +252,14 @@ describe('rule-utils', () => {
         name: 'custom-name',
         ruleType: RULE_TYPE.MODIFY_RECV_HEADER,
         encoding: 'utf-8',
-        headers: { 'x-custom': 'value' },
+        headerItems: [{ name: 'x-custom', value: 'value', operation: 'set' }],
       });
       assert.strictEqual(rule.name, 'custom-name');
       assert.strictEqual(rule.ruleType, RULE_TYPE.MODIFY_RECV_HEADER);
       assert.strictEqual(rule.encoding, 'utf-8');
-      assert.deepStrictEqual(rule.headers, { 'x-custom': 'value' });
+      assert.deepStrictEqual(rule.headerItems, [
+        { name: 'x-custom', value: 'value', operation: 'set' },
+      ]);
     });
   });
 });

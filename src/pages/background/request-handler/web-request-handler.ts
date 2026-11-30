@@ -3,14 +3,19 @@ import browser, { type WebRequest } from 'webextension-polyfill';
 import { IS_SUPPORT_STREAM_FILTER } from '@/share/core/browser';
 import {
   RULE_CANCEL_MARK,
-  RULE_REMOVE_MARK,
   RULE_TYPE,
   TABLE_NAMES,
 } from '@/share/core/constant';
 import emitter from '@/share/core/emitter';
+import {
+  addHeaderOps,
+  applyHeaderPlan,
+  createHeaderPlan,
+  type HeaderPlan,
+} from '@/share/core/header-plan';
 import logger from '@/share/core/logger';
 import { prefs } from '@/share/core/prefs';
-import type { InitdRule, RULE_ACTION_OBJ } from '@/share/core/types';
+import type { InitdRule } from '@/share/core/types';
 import { IS_CHROME, isValidArray } from '@/share/core/utils';
 import { filter, get as getRules } from '../core/rules';
 import { util } from '../utils/function-util';
@@ -278,7 +283,7 @@ class WebRequestHandler {
       resourceType: e.type,
       method: e.method.toLowerCase(),
     });
-    if (this.modifyHeaders(e, REQUEST_TYPE.REQUEST, rule)) {
+    if (this.modifyHeaders(e, REQUEST_TYPE.REQUEST, [rule])) {
       logger.debug(
         `[web-request-handler] handle before send:finish ${e.url}`,
         () => [e.requestHeaders],
@@ -346,23 +351,17 @@ class WebRequestHandler {
     logger.debug(`[web-request-handler] handle received ${e.url}`, () => [
       e.responseHeaders,
     ]);
-    const rule = filter(receiveHeaderRules, {
+    const headerRules = filter(receiveHeaderRules, {
       type: RULE_TYPE.MODIFY_RECV_HEADER,
     });
-    const hasModified1 = this.modifyHeaders(
+    // 合并为一次头扫描：响应头规则在前，修改响应体规则在后
+    const hasModified = this.modifyHeaders(
       e,
       REQUEST_TYPE.RESPONSE,
-      rule,
+      [headerRules, receiveBodyRules],
       detail,
     );
-    // response also can modify headers
-    const hasModified2 = this.modifyHeaders(
-      e,
-      REQUEST_TYPE.RESPONSE,
-      receiveBodyRules,
-      detail,
-    );
-    if (hasModified1 || hasModified2) {
+    if (hasModified) {
       logger.debug(
         `[web-request-handler] handle received:finish ${e.url}`,
         () => [e.responseHeaders],
@@ -413,12 +412,9 @@ class WebRequestHandler {
   private modifyHeaders(
     request: HeaderRequestDetails,
     type: REQUEST_TYPE,
-    rule: InitdRule[] | null,
+    ruleGroups: Array<InitdRule[] | null | undefined>,
     presetDetail?: CustomFunctionDetail,
   ) {
-    if (!rule || rule.length === 0) {
-      return false;
-    }
     const headers =
       type === REQUEST_TYPE.REQUEST
         ? (request as WebRequest.OnBeforeSendHeadersDetailsType).requestHeaders
@@ -434,49 +430,40 @@ class WebRequestHandler {
       );
       this.autoDeleteSavedHeader(request.requestId);
     }
-    const newHeaders: { [key: string]: string } = {};
+
+    let plan: HeaderPlan | undefined;
     const functions: InitdRule[] = [];
-    for (let i = 0; i < rule.length; i++) {
-      const item = rule[i];
-      if (item._runner === 'dnr' && ENABLE_DNR) {
+    for (let g = 0; g < ruleGroups.length; g++) {
+      const rules = ruleGroups[g];
+      if (!rules || rules.length === 0) {
         continue;
       }
-      if (item.isFunction) {
-        if (item.ruleType !== RULE_TYPE.MODIFY_RECV_BODY) {
-          // skip body modification rules
-          functions.push(item);
+      for (let i = 0; i < rules.length; i++) {
+        const item = rules[i];
+        if (item._runner === 'dnr' && ENABLE_DNR) {
           continue;
         }
-      }
-      if (item.headers) {
-        Object.assign(newHeaders, item.headers);
-      } else if (typeof item.action === 'object') {
-        const { name, value } = item.action as RULE_ACTION_OBJ;
-        newHeaders[name] = value;
-      }
-    }
-    for (let i = 0; i < headers.length; i++) {
-      const name = headers[i].name.toLowerCase();
-      if (typeof newHeaders[name] === 'undefined') {
-        continue;
-      }
-      if (newHeaders[name] === RULE_REMOVE_MARK) {
-        headers.splice(i, 1);
-        i--;
-      } else {
-        headers[i].value = newHeaders[name];
-        delete newHeaders[name];
+        if (item.isFunction) {
+          if (item.ruleType !== RULE_TYPE.MODIFY_RECV_BODY) {
+            // skip body modification rules
+            functions.push(item);
+            continue;
+          }
+        }
+        const headerItems = item.headerItems;
+        if (headerItems && headerItems.length > 0) {
+          if (!plan) {
+            plan = createHeaderPlan();
+          }
+          addHeaderOps(plan, headerItems);
+        }
       }
     }
-    for (const k in newHeaders) {
-      if (newHeaders[k] === RULE_REMOVE_MARK) {
-        continue;
-      }
-      headers.push({
-        name: k,
-        value: newHeaders[k],
-      });
+
+    if (plan) {
+      applyHeaderPlan(headers, plan);
     }
+
     if (functions.length > 0) {
       const detail = presetDetail || this.makeDetails(request);
       for (const item of functions) {
@@ -487,7 +474,7 @@ class WebRequestHandler {
         }
       }
     }
-    return true;
+    return Boolean(plan) || functions.length > 0;
   }
 
   private autoDeleteSavedHeader(id: string) {

@@ -30,6 +30,14 @@ export interface HeaderMatchInfo {
   excludedValues?: string[];
 }
 
+export type HeaderOperation = 'set' | 'append' | 'remove';
+
+export interface HeaderItem {
+  name: string;
+  value: string;
+  operation: HeaderOperation;
+}
+
 export interface BasicRule {
   forceRunner?: 'auto' | 'web_request' | 'dnr';
   enable: boolean;
@@ -46,8 +54,6 @@ export interface BasicRule {
   group: string;
   encoding?: string;
   to?: string;
-  /** @deprecated deprecated */
-  action?: RULE_ACTION;
   condition?: Partial<{
     all: boolean;
     url: string;
@@ -70,7 +76,7 @@ export interface BasicRule {
     responseHeaders?: HeaderMatchInfo[];
     excludeResponseHeaders?: HeaderMatchInfo[];
   }>;
-  headers?: Record<string, string>;
+  headerItems?: HeaderItem[];
   body?: {
     stage?: 'Request' | 'Response';
     type?: 'text' | 'file';

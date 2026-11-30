@@ -73,6 +73,8 @@ const Execution = () => {
         >
           <HeaderField
             field="editHeader"
+            showOperation
+            ruleType={ruleType}
             // eslint-disable-next-line no-nested-ternary
             type={
               showCommonHeader
@@ -99,6 +101,8 @@ const Execution = () => {
         <Form.Slot label={t('response_headers')}>
           <HeaderField
             field="editHeader"
+            showOperation
+            ruleType={ruleType}
             type={showCommonHeader ? 'response' : undefined}
           />
         </Form.Slot>

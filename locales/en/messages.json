@@ -253,8 +253,25 @@
   "headerValue": {
     "message": "Header value"
   },
+  "header_append_not_allowed": {
+    "message": "Append is not allowed for: $1",
+    "placeholders": {
+      "headers": {
+        "content": "$1"
+      }
+    }
+  },
   "header_empty": {
     "message": "Header name cannot be empty"
+  },
+  "header_operation_append": {
+    "message": "Append"
+  },
+  "header_operation_remove": {
+    "message": "Remove"
+  },
+  "header_operation_set": {
+    "message": "Set"
   },
   "height": {
     "message": "Height"

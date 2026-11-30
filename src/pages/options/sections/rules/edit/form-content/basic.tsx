@@ -49,9 +49,10 @@ const Basic = ({ isEdit }: BasicProps) => {
             ].includes(value)
           ) {
             const editHeader = formApi.getValue('editHeader');
-            console.log('editHeader', editHeader);
             if (!editHeader) {
-              formApi.setValue('editHeader', [{ name: '', value: '' }]);
+              formApi.setValue('editHeader', [
+                { name: '', value: '', operation: 'set' },
+              ]);
             }
           }
         }}

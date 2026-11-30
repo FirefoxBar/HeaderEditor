@@ -1,11 +1,14 @@
 import { t } from '@/share/core/browser';
 import { RULE_MATCH_TYPE, RULE_TYPE } from '@/share/core/constant';
-import type { HeaderPair } from '@/share/core/header-matcher';
-import type { BasicRule, HeaderMatchInfo } from '@/share/core/types';
+import type {
+  BasicRule,
+  HeaderItem,
+  HeaderMatchInfo,
+} from '@/share/core/types';
 import { isValidArray } from '@/share/core/utils';
 
 export interface RuleInput extends BasicRule {
-  editHeader?: Array<Required<HeaderPair>>;
+  editHeader?: HeaderItem[];
   editMatchType?: RULE_MATCH_TYPE[];
   editExcludeType?: Array<
     'method' | 'regex' | 'domain' | 'resourceType' | 'responseHeaders'
@@ -38,12 +41,12 @@ export function getInput(rule: BasicRule) {
   if (res.condition) {
     res.condition = { ...res.condition };
   }
-  if (res.headers) {
-    res.editHeader = Object.entries(res.headers).map(([name, value]) => ({
-      name,
-      value,
+  if (res.headerItems) {
+    res.editHeader = res.headerItems.map(item => ({
+      ...item,
+      operation: item.operation || 'set',
     }));
-    delete res.headers;
+    delete res.headerItems;
   }
   if (res.condition) {
     res.editMatchType = [];
@@ -116,12 +119,18 @@ export function getRuleFromInput(input: RuleInput): BasicRule {
     res.ruleType === RULE_TYPE.MODIFY_RECV_BODY
   ) {
     if (Array.isArray(res.editHeader)) {
-      res.headers = Object.fromEntries(
-        res.editHeader.filter(x => Boolean(x.name)).map(x => [x.name, x.value]),
-      );
+      res.headerItems = res.editHeader
+        .filter(x => Boolean(x.name))
+        .map(x => ({
+          name: x.name,
+          value: x.operation === 'remove' ? '' : x.value,
+          operation: x.operation || 'set',
+        }));
     }
+  } else {
+    // 非 header 类型不需要 headerItems，避免切换规则类型后残留入库
+    delete res.headerItems;
   }
-  // 非 header 类型不需要 editHeader，避免切换规则类型后残留入库
   delete res.editHeader;
 
   // 忽略大小写只对正则与 URL Filter 有意义，其它匹配类型不保留该字段
@@ -195,7 +204,6 @@ export function getRuleFromInput(input: RuleInput): BasicRule {
     res.encoding = res.encoding.toLowerCase();
   }
 
-  delete res.action;
   delete res.editMatchType;
   delete res.editExcludeType;
   return res;

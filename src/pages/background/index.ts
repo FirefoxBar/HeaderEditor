@@ -12,9 +12,16 @@ function init() {
   if (initd) {
     return;
   }
-  doUpgrade();
-  initRules();
   initd = true;
+
+  // 规则格式迁移在打开数据库时就会完成，先让规则可用
+  initRules();
+
+  // doUpgrade 依赖规则缓存（waitLoad），必须排在 initRules 之后
+  doUpgrade().catch(e => {
+    console.error('Upgrade rules failed', e);
+  });
+
   if (IS_DEV) {
     console.log('init:', ENABLE_WEB_REQUEST, ENABLE_DNR);
   }
