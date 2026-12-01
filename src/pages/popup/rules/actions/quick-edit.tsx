@@ -61,10 +61,13 @@ export const quickEditAction: RuleAction = {
             showOperation
             ruleType={newRule.ruleType}
             className={css`
-            .name-input {
-              max-width: 28%;
-            }
-          `}
+              .name-input {
+                max-width: 28%;
+              }
+              .operation-input {
+                width: 74px;
+              }
+            `}
           />
         </Form>
       );
