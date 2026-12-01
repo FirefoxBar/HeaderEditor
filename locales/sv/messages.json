@@ -11,6 +11,9 @@
   "all_rules": {
     "message": "Alla regler"
   },
+  "append": {
+    "message": "Lägg till i slutet"
+  },
   "apply": {
     "message": "Verkställ"
   },
@@ -253,6 +256,14 @@
   "headerValue": {
     "message": "Rubrikvärde"
   },
+  "header_append_not_allowed": {
+    "message": "Det går inte att lägga till i slutet för följande huvuden: $1",
+    "placeholders": {
+      "headers": {
+        "content": "$1"
+      }
+    }
+  },
   "header_empty": {
     "message": "Rubriknamnet kan inte vara tomt"
   },
@@ -396,6 +407,9 @@
   },
   "options": {
     "message": "Alternativ"
+  },
+  "override": {
+    "message": "Skriv över"
   },
   "pack_up_or_unfurl": {
     "message": "Komprimera/expandera grupp"

@@ -11,6 +11,9 @@
   "all_rules": {
     "message": "すべてのルール"
   },
+  "append": {
+    "message": "追加"
+  },
   "apply": {
     "message": "適用"
   },
@@ -253,6 +256,14 @@
   "headerValue": {
     "message": "ヘッダーの値"
   },
+  "header_append_not_allowed": {
+    "message": "以下のヘッダーには追加できません: $1",
+    "placeholders": {
+      "headers": {
+        "content": "$1"
+      }
+    }
+  },
   "header_empty": {
     "message": "ヘッダー名を空にすることはできません"
   },
@@ -396,6 +407,9 @@
   },
   "options": {
     "message": "オプション"
+  },
+  "override": {
+    "message": "上書き"
   },
   "pack_up_or_unfurl": {
     "message": "グループを折りたたむ/展開する"

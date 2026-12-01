@@ -266,16 +266,16 @@ const HeaderField = ({
                       size={size}
                       optionList={[
                         {
-                          label: t('header_operation_set'),
+                          label: t('override'),
                           value: 'set',
                         },
                         {
-                          label: t('header_operation_append'),
+                          label: t('append'),
                           value: 'append',
                           disabled: !appendAllowed,
                         },
                         {
-                          label: t('header_operation_remove'),
+                          label: t('delete'),
                           value: 'remove',
                         },
                       ]}

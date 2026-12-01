@@ -11,6 +11,9 @@
   "all_rules": {
     "message": "Todas las reglas"
   },
+  "append": {
+    "message": "Anexar"
+  },
   "apply": {
     "message": "Aplicar"
   },
@@ -253,6 +256,14 @@
   "headerValue": {
     "message": "Valor del encabezado"
   },
+  "header_append_not_allowed": {
+    "message": "No se permite anexar en los siguientes encabezados: $1",
+    "placeholders": {
+      "headers": {
+        "content": "$1"
+      }
+    }
+  },
   "header_empty": {
     "message": "El nombre del encabezado no puede estar vacío."
   },
@@ -396,6 +407,9 @@
   },
   "options": {
     "message": "Opciones"
+  },
+  "override": {
+    "message": "Sobrescribir"
   },
   "pack_up_or_unfurl": {
     "message": "Colapsar/expandir grupo"

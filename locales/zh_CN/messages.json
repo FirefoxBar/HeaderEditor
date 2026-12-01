@@ -11,6 +11,9 @@
   "all_rules": {
     "message": "所有规则"
   },
+  "append": {
+    "message": "追加"
+  },
   "apply": {
     "message": "应用"
   },
@@ -264,15 +267,6 @@
   "header_empty": {
     "message": "头名称不能为空"
   },
-  "header_operation_append": {
-    "message": "追加"
-  },
-  "header_operation_remove": {
-    "message": "删除"
-  },
-  "header_operation_set": {
-    "message": "修改"
-  },
   "height": {
     "message": "高度"
   },
@@ -413,6 +407,9 @@
   },
   "options": {
     "message": "选项"
+  },
+  "override": {
+    "message": "修改"
   },
   "pack_up_or_unfurl": {
     "message": "收起/展开分组"

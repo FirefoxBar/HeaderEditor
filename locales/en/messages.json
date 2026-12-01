@@ -11,6 +11,9 @@
   "all_rules": {
     "message": "All rules"
   },
+  "append": {
+    "message": "Append"
+  },
   "apply": {
     "message": "Apply"
   },
@@ -264,15 +267,6 @@
   "header_empty": {
     "message": "Header name cannot be empty"
   },
-  "header_operation_append": {
-    "message": "Append"
-  },
-  "header_operation_remove": {
-    "message": "Remove"
-  },
-  "header_operation_set": {
-    "message": "Set"
-  },
   "height": {
     "message": "Height"
   },
@@ -413,6 +407,9 @@
   },
   "options": {
     "message": "Options"
+  },
+  "override": {
+    "message": "Override"
   },
   "pack_up_or_unfurl": {
     "message": "Collapse/expand group"

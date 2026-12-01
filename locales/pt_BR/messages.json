@@ -11,6 +11,9 @@
   "all_rules": {
     "message": "Todas as regras"
   },
+  "append": {
+    "message": "Anexar"
+  },
   "apply": {
     "message": "Aplicar"
   },
@@ -219,7 +222,7 @@
     "message": "Versão da extensão"
   },
   "feedback": {
-    "message": "Feedback"
+    "message": "Relatar problema"
   },
   "filename": {
     "message": "Nome do arquivo"
@@ -252,6 +255,14 @@
   },
   "headerValue": {
     "message": "Valor do cabeçalho"
+  },
+  "header_append_not_allowed": {
+    "message": "Não é permitido anexar nos seguintes cabeçalhos: $1",
+    "placeholders": {
+      "headers": {
+        "content": "$1"
+      }
+    }
   },
   "header_empty": {
     "message": "O nome do cabeçalho não pode estar vazio"
@@ -396,6 +407,9 @@
   },
   "options": {
     "message": "Opções"
+  },
+  "override": {
+    "message": "Sobrescrever"
   },
   "pack_up_or_unfurl": {
     "message": "Recolher/expandir grupo"

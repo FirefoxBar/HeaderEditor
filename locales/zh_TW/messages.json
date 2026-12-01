@@ -11,6 +11,9 @@
   "all_rules": {
     "message": "所有規則"
   },
+  "append": {
+    "message": "追加"
+  },
   "apply": {
     "message": "套用"
   },
@@ -253,6 +256,14 @@
   "headerValue": {
     "message": "標頭內容"
   },
+  "header_append_not_allowed": {
+    "message": "以下要求標頭不允許使用追加：$1",
+    "placeholders": {
+      "headers": {
+        "content": "$1"
+      }
+    }
+  },
   "header_empty": {
     "message": "標頭名稱不能為空"
   },
@@ -396,6 +407,9 @@
   },
   "options": {
     "message": "選項"
+  },
+  "override": {
+    "message": "覆寫"
   },
   "pack_up_or_unfurl": {
     "message": "摺疊/展開分組"

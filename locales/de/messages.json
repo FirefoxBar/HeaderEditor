@@ -11,6 +11,9 @@
   "all_rules": {
     "message": "Alle Regeln"
   },
+  "append": {
+    "message": "Anhängen"
+  },
   "apply": {
     "message": "Anwenden"
   },
@@ -219,7 +222,7 @@
     "message": "Erweiterungsversion"
   },
   "feedback": {
-    "message": "Feedback"
+    "message": "Problem melden"
   },
   "filename": {
     "message": "Dateiname"
@@ -252,6 +255,14 @@
   },
   "headerValue": {
     "message": "Header-Wert"
+  },
+  "header_append_not_allowed": {
+    "message": "Anhängen ist für folgende Header nicht erlaubt: $1",
+    "placeholders": {
+      "headers": {
+        "content": "$1"
+      }
+    }
   },
   "header_empty": {
     "message": "Der Header-Name darf nicht leer sein"
@@ -396,6 +407,9 @@
   },
   "options": {
     "message": "Optionen"
+  },
+  "override": {
+    "message": "Überschreiben"
   },
   "pack_up_or_unfurl": {
     "message": "Gruppe ein-/ausklappen"

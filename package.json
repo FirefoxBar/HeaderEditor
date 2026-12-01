@@ -22,8 +22,8 @@
     "test:unit": "cross-env NODE_OPTIONS=\"$NODE_OPTIONS --experimental-vm-modules\" npx mocha --config ./tests/unit/.mocharc.json",
     "bench:header": "tsx tests/bench/header-plan.bench.mjs",
     "locale:sort": "node ./scripts/locale/sort.mjs",
-    "locale:scan": "node ./scripts/locale/scan.mjs",
-    "locale:transform": "node ./scripts/locale/transform-new.mjs"
+    "locale:scan": "node ./scripts/locale/scan.mjs --all-in-one",
+    "locale:transform": "node ./scripts/locale/transform-new.mjs --all-in-one"
   },
   "dependencies": {
     "@bradenmacdonald/s3-lite-client": "^1.0.0",

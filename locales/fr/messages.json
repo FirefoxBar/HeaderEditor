@@ -11,6 +11,9 @@
   "all_rules": {
     "message": "Toutes les règles"
   },
+  "append": {
+    "message": "Ajouter à la fin"
+  },
   "apply": {
     "message": "Appliquer"
   },
@@ -253,6 +256,14 @@
   "headerValue": {
     "message": "Valeur de l'en-tête"
   },
+  "header_append_not_allowed": {
+    "message": "L'ajout à la fin n'est pas autorisé pour les en-têtes suivants : $1",
+    "placeholders": {
+      "headers": {
+        "content": "$1"
+      }
+    }
+  },
   "header_empty": {
     "message": "Le nom de l'en-tête ne peut pas être vide"
   },
@@ -396,6 +407,9 @@
   },
   "options": {
     "message": "Options"
+  },
+  "override": {
+    "message": "Remplacer"
   },
   "pack_up_or_unfurl": {
     "message": "Réduire/étendre le groupe"

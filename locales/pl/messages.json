@@ -11,6 +11,9 @@
   "all_rules": {
     "message": "Wszystkie reguły"
   },
+  "append": {
+    "message": "Dołącz"
+  },
   "apply": {
     "message": "Zastosuj"
   },
@@ -253,6 +256,14 @@
   "headerValue": {
     "message": "Wartość nagłówka"
   },
+  "header_append_not_allowed": {
+    "message": "Dołączanie nie jest dozwolone dla następujących nagłówków: $1",
+    "placeholders": {
+      "headers": {
+        "content": "$1"
+      }
+    }
+  },
   "header_empty": {
     "message": "Nazwa nagłówka nie może być pusta."
   },
@@ -396,6 +407,9 @@
   },
   "options": {
     "message": "Opcje"
+  },
+  "override": {
+    "message": "Zastąp"
   },
   "pack_up_or_unfurl": {
     "message": "Zwiń/rozwiń grupę"

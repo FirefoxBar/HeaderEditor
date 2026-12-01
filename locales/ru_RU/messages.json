@@ -11,6 +11,9 @@
   "all_rules": {
     "message": "Все правила"
   },
+  "append": {
+    "message": "Добавить в конец"
+  },
   "apply": {
     "message": "Применить"
   },
@@ -253,6 +256,14 @@
   "headerValue": {
     "message": "Значение заголовка"
   },
+  "header_append_not_allowed": {
+    "message": "Добавление в конец не разрешено для следующих заголовков: $1",
+    "placeholders": {
+      "headers": {
+        "content": "$1"
+      }
+    }
+  },
   "header_empty": {
     "message": "Имя заголовка не может быть пустым"
   },
@@ -396,6 +407,9 @@
   },
   "options": {
     "message": "Настройки"
+  },
+  "override": {
+    "message": "Перезаписать"
   },
   "pack_up_or_unfurl": {
     "message": "Свернуть/развернуть группу"

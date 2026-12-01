@@ -11,6 +11,9 @@
   "all_rules": {
     "message": "모든 규칙"
   },
+  "append": {
+    "message": "추가"
+  },
   "apply": {
     "message": "적용"
   },
@@ -253,6 +256,14 @@
   "headerValue": {
     "message": "헤더 값"
   },
+  "header_append_not_allowed": {
+    "message": "다음 헤더에는 추가를 사용할 수 없습니다: $1",
+    "placeholders": {
+      "headers": {
+        "content": "$1"
+      }
+    }
+  },
   "header_empty": {
     "message": "헤더 이름은 비워둘 수 없습니다."
   },
@@ -396,6 +407,9 @@
   },
   "options": {
     "message": "옵션"
+  },
+  "override": {
+    "message": "덮어쓰기"
   },
   "pack_up_or_unfurl": {
     "message": "그룹 접기/펼치기"

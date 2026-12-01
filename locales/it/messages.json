@@ -11,6 +11,9 @@
   "all_rules": {
     "message": "Tutte le regole"
   },
+  "append": {
+    "message": "Aggiungi in coda"
+  },
   "apply": {
     "message": "Applica"
   },
@@ -219,7 +222,7 @@
     "message": "Versione dell'estensione"
   },
   "feedback": {
-    "message": "Feedback"
+    "message": "Segnala un problema"
   },
   "filename": {
     "message": "Nome del file"
@@ -252,6 +255,14 @@
   },
   "headerValue": {
     "message": "Valore dell'intestazione"
+  },
+  "header_append_not_allowed": {
+    "message": "Non è consentita l'aggiunta in coda per le seguenti intestazioni: $1",
+    "placeholders": {
+      "headers": {
+        "content": "$1"
+      }
+    }
   },
   "header_empty": {
     "message": "Il nome dell'intestazione non può essere vuoto"
@@ -396,6 +407,9 @@
   },
   "options": {
     "message": "Opzioni"
+  },
+  "override": {
+    "message": "Sovrascrivi"
   },
   "pack_up_or_unfurl": {
     "message": "Comprimi/Espandi gruppo"
