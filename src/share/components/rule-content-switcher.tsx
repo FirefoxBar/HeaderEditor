@@ -1,4 +1,4 @@
-import { IconDelete, IconPlus } from '@douyinfe/semi-icons';
+import { IconAlertCircle, IconDelete, IconPlus } from '@douyinfe/semi-icons';
 import {
   ArrayField,
   Button,
@@ -6,6 +6,7 @@ import {
   Form,
   Space,
   Tag,
+  Tooltip,
 } from '@douyinfe/semi-ui';
 import type { DropdownProps } from '@douyinfe/semi-ui/lib/es/dropdown';
 import { css, cx } from '@emotion/css';
@@ -24,6 +25,7 @@ import useStorage from '@/share/hooks/use-storage';
 import Api from '@/share/pages/api';
 import { Toast } from '@/share/pages/toast';
 import { tagList } from '../pages/styles';
+import { withErrorBoundary } from './error-boundary';
 import HeaderField from './header-field';
 import Modal from './modal';
 
@@ -351,4 +353,8 @@ const RuleContentSwitcher: FC<RuleContentSwitcherProps> = props => {
   );
 };
 
-export default RuleContentSwitcher;
+export default withErrorBoundary(RuleContentSwitcher, ({ error }) => (
+  <Tooltip title={(error as Error).message}>
+    <IconAlertCircle />
+  </Tooltip>
+));
