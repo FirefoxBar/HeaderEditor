@@ -163,14 +163,47 @@ const RuleContentSwitcher: FC<RuleContentSwitcherProps> = props => {
       }
     };
 
+    /**
+     * 所有历史项都只含同一个头（且都是 set）时，把这个头名提成标题，
+     * 列表里只显示值，避免每行都重复一遍头名。
+     */
+    const getCommonHeaderName = () => {
+      if (!isValidArray(value)) {
+        return;
+      }
+      let commonName: string | undefined;
+      for (const item of value) {
+        if (!Array.isArray(item)) {
+          return;
+        }
+        const headers = item.filter((x: HeaderItem) => Boolean(x.name));
+        if (headers.length !== 1) {
+          return;
+        }
+        const [header] = headers;
+        if (!header) {
+          continue;
+        }
+        if (!commonName) {
+          commonName = header.name;
+          continue;
+        }
+        // HTTP 头名不区分大小写
+        if (commonName.toLowerCase() !== header.name.toLowerCase()) {
+          return;
+        }
+      }
+      return commonName;
+    };
+
     const renderHeaderItems = (items: HeaderItem[]) => (
       <div className={tagList}>
         {items.map((item, index) => {
           const operation = item.operation || 'set';
           const text =
-            operation === 'set'
-              ? `${item.name}: ${item.value}`
-              : `${t(`header_operation_${operation}`)}: ${item.name}${operation === 'append' ? `: ${item.value}` : ''}`;
+            operation === 'remove'
+              ? `${item.name}: ${t('delete')}`
+              : `${item.name}: ${item.value}`;
           return (
             <Tag
               color="grey"
@@ -189,10 +222,36 @@ const RuleContentSwitcher: FC<RuleContentSwitcherProps> = props => {
 
     const result: DropdownProps['menu'] = [];
 
+    const commonName = getCommonHeaderName();
+
+    if (commonName) {
+      result.push({
+        node: 'title',
+        name: commonName,
+      });
+    }
+
+    const renderContent = (x: string | HeaderItem[]) => {
+      if (!Array.isArray(x)) {
+        return x;
+      }
+      const headers = x.filter(item => Boolean(item.name));
+      const [only] = headers;
+      // 公共头的场景下只展示值
+      if (
+        commonName &&
+        headers.length === 1 &&
+        only.name.toLowerCase() === commonName.toLowerCase()
+      ) {
+        return only.value;
+      }
+      return renderHeaderItems(x);
+    };
+
     if (isValidArray(value)) {
       value.forEach(x => {
         // name 可以是 ReactNode，Semi 的类型未覆盖，这里保持宽松
-        const content: any = Array.isArray(x) ? renderHeaderItems(x) : x;
+        const content: any = renderContent(x);
 
         result.push({
           node: 'item',
