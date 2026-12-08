@@ -62,7 +62,7 @@ jobs:
       uses: ./.github/actions/e2e
 
   pack:
-    needs: build
+    needs: [build, e2e]
     runs-on: ubuntu-24.04
     steps:
     - uses: actions/checkout@v6
