@@ -19,6 +19,7 @@
     "format": "biome format",
     "run-test-server": "php -S 0.0.0.0:8899 -t tests/simple-server",
     "test:e2e": "cross-env NODE_OPTIONS=\"$NODE_OPTIONS --experimental-vm-modules\" npx mocha --config ./tests/e2e/.mocharc.json",
+    "test:e2e:upgrade": "cross-env NODE_OPTIONS=\"$NODE_OPTIONS --experimental-vm-modules\" npx mocha --config ./tests/e2e-upgrade/.mocharc.json",
     "test:unit": "cross-env NODE_OPTIONS=\"$NODE_OPTIONS --experimental-vm-modules\" npx mocha --config ./tests/unit/.mocharc.json",
     "bench:header": "tsx tests/bench/header-plan.bench.mjs",
     "locale:sort": "node ./scripts/locale/sort.mjs",

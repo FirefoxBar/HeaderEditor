@@ -1,0 +1,7 @@
+{
+  "extension": ["mjs"],
+  "spec": "tests/e2e-upgrade/**/*.spec.mjs",
+  "exit": true,
+  "parallel": false,
+  "timeout": 180000
+}

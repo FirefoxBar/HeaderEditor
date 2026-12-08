@@ -53,3 +53,4 @@ runs:
         php -S 0.0.0.0:8899 -t $GITHUB_WORKSPACE/tests/simple-server > /dev/null 2>&1 &
         sleep 2
         npm run test:e2e
+        npm run test:e2e:upgrade
