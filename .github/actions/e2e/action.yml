@@ -40,7 +40,7 @@ runs:
       env:
         EDGE_PATH: ${{ steps.install-edge.outputs.edge-path }}
       run: |
-        php -S 0.0.0.0:8899 -t $GITHUB_WORKSPACE/tests/simple-server > /dev/null 2>&1 &
+        PHP_CLI_SERVER_WORKERS=4 php -S 0.0.0.0:8899 -t $GITHUB_WORKSPACE/tests/simple-server > /dev/null 2>&1 &
         sleep 2
         npm run test:e2e
         npm run test:e2e:upgrade

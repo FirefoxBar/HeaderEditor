@@ -321,12 +321,21 @@ export async function waitForRequestHeader(
 ) {
   const start = Date.now();
   let header;
+  let lastError;
   while (Date.now() - start < timeout) {
-    header = await getHeader(browser);
-    if (header[name] === expected) {
-      return header;
+    try {
+      header = await getHeader(browser);
+      if (header[name] === expected) {
+        return header;
+      }
+    } catch (e) {
+      // php 内置服务器是单进程的，Chrome 并发预连接时可能直接关连接，重试即可
+      lastError = e;
     }
     await sleep(500);
   }
-  throw new Error(`header ${name} is ${header?.[name]}, expected ${expected}`);
+  const detail = lastError ? `, last error: ${lastError.message}` : '';
+  throw new Error(
+    `header ${name} is ${header?.[name]}, expected ${expected}${detail}`,
+  );
 }
