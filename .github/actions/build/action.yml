@@ -1,0 +1,28 @@
+name: "Build"
+description: "Build all targets in parallel and upload dist"
+runs:
+  using: "composite"
+  steps:
+    - name: Build all targets
+      shell: bash
+      run: |
+        pids=()
+        for target in firefox_v2 firefox_v3 chrome_v2 chrome_v3; do
+          npm run "build:$target" &
+          pids+=($!)
+        done
+        status=0
+        for pid in "${pids[@]}"; do
+          wait "$pid" || status=1
+        done
+        exit $status
+    - name: Upload bundle
+      uses: actions/upload-artifact@v7
+      with:
+        name: dist
+        retention-days: 7
+        path: |
+          dist_chrome_v2
+          dist_chrome_v3
+          dist_firefox_v2
+          dist_firefox_v3

@@ -1,30 +1,20 @@
-name: "Build and Test"
-description: "Build and Test"
+name: "E2E"
+description: "Download dist and run e2e suites"
 runs:
   using: "composite"
   steps:
-    - name: Build Firefox v2
-      shell: bash
-      run: npm run build:firefox_v2
-    - name: Build Firefox v3
-      shell: bash
-      run: npm run build:firefox_v3
-    - name: Build Chrome v2
-      shell: bash
-      run: npm run build:chrome_v2
-    - name: Build Chrome v3
-      shell: bash
-      run: npm run build:chrome_v3
-    - name: Upload bundle
-      uses: actions/upload-artifact@v7
+    - name: Download bundle
+      uses: actions/download-artifact@v7
       with:
         name: dist
-        retention-days: 7
-        path: |
-          dist_chrome_v2
-          dist_chrome_v3
-          dist_firefox_v2
-          dist_firefox_v3
+        path: ${{ github.workspace }}
+    - name: Cache Puppeteer browsers
+      uses: actions/cache@v4
+      with:
+        path: ~/.cache/puppeteer
+        key: puppeteer-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+        restore-keys: |
+          puppeteer-${{ runner.os }}-
     - name: Install Puppeteer Browsers
       shell: bash
       env:

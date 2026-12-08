@@ -40,8 +40,51 @@ jobs:
         cache: 'pnpm'
     - name: Install dependencies
       run: pnpm i --frozen-lockfile
-    - name: Build And Test
-      uses: ./.github/actions/build-and-test
+    - name: Build
+      uses: ./.github/actions/build
+
+  e2e:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v6
+    - uses: pnpm/action-setup@v6
+      with:
+        version: 11.11.0
+    - name: Setup Node.js
+      uses: actions/setup-node@v6
+      with:
+        node-version: 24
+        cache: 'pnpm'
+    - name: Install dependencies
+      run: pnpm i --frozen-lockfile
+    - name: E2E
+      uses: ./.github/actions/e2e
+
+  pack:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v6
+    - name: Inject Env
+      run: |
+        echo "INPUT_PLATFORM=${{ github.event.inputs.platform }}" >> $GITHUB_ENV
+        echo "INPUT_VERSION=${{ github.event.inputs.version }}" >> $GITHUB_ENV
+    - uses: pnpm/action-setup@v6
+      with:
+        version: 11.11.0
+    - name: Setup Node.js
+      uses: actions/setup-node@v6
+      with:
+        node-version: 24
+        cache: 'pnpm'
+    - name: Install dependencies
+      run: pnpm i --frozen-lockfile
+    - name: Download bundle
+      uses: actions/download-artifact@v7
+      with:
+        name: dist
+        path: ${{ github.workspace }}
     - name: Pack
       uses: FirefoxBar/extension-packer@action
       with:
