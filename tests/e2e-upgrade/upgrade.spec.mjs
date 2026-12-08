@@ -82,12 +82,17 @@ function legacyRows() {
         enable: true,
         isFunction: false,
       },
-      // 故意造一条迁移会抛错的规则，验证单条失败不会让整个版本事务 abort
+      // 故意造一条迁移会抛错的规则，验证单条失败不会让整个版本事务 abort。
+      // condition 必须窄：它在 DNR 下不会抛错，会带着默认的 upgradeScheme action 进缓存，
+      // 写成 all 的话会把测试服务器的所有 http 请求升级成 https。
       {
         id: 2,
         name: 'broken rule',
         ruleType: 'modifyReceiveHeader',
-        condition: { all: true, responseHeaders: { header: 'X-Broken' } },
+        condition: {
+          regex: `^${testServer}broken-rule-never-requested`,
+          responseHeaders: { header: 'X-Broken' },
+        },
         enable: true,
         isFunction: false,
       },

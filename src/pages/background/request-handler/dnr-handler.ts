@@ -36,6 +36,16 @@ function hasImageSet() {
   }
 }
 
+/**
+ * 修改头的规则没有 headerItems 时没有任何可执行的动作。
+ *
+ * 这种规则不能生成 DNR 规则：createDNR 的 action 默认是 upgradeScheme，
+ * 没被覆盖的话会把规则匹配到的 http 请求全部升级成 https。
+ */
+function canCreateDNR(rule: Rule) {
+  return !isModifyHeaderRule(rule.ruleType) || isValidArray(rule.headerItems);
+}
+
 function createDNR(rule: Rule, id: number) {
   const res: DNRRule = {
     id,
@@ -292,8 +302,8 @@ class DNRRequestHandler {
     allRules.forEach(rule => {
       // 注意：session rule 的 id 带表偏移，删除时也必须用带偏移的 id
       const ruleId = getRuleId(rule.id, undefined, rule.ruleType);
-      if (rule._runner !== 'dnr') {
-        // 规则改用 web_request 了，可能还残留着 DNR 规则
+      if (rule._runner !== 'dnr' || !canCreateDNR(rule)) {
+        // 规则不走 DNR（改用 web_request，或没有可执行的动作），可能还残留着 DNR 规则
         if (current.has(ruleId)) {
           toRemove.push(ruleId);
         }
@@ -355,7 +365,11 @@ class DNRRequestHandler {
           });
         }
         // detect new rule is DNR or not
-        if (detectRunner(target) === 'dnr' && target.enable) {
+        if (
+          detectRunner(target) === 'dnr' &&
+          target.enable &&
+          canCreateDNR(target)
+        ) {
           this.addRule(
             createDNR(target, getRuleId(target.id, undefined, target.ruleType)),
             target,
