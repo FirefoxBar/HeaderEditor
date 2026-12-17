@@ -64,6 +64,8 @@ export function getInput(rule: BasicRule) {
       excludeResourceTypes,
       urlFilter,
       ignoreCase,
+      responseHeaders,
+      excludeResponseHeaders,
     } = res.condition;
     if (all) {
       res.editMatchType.push(RULE_MATCH_TYPE.ALL);
@@ -89,6 +91,12 @@ export function getInput(rule: BasicRule) {
     if (resourceTypes) {
       res.editMatchType.push(RULE_MATCH_TYPE.RESOURCE_TYPE);
     }
+    if (
+      isValidArray(responseHeaders) &&
+      isAllowFilterResponseHeaders(res.ruleType)
+    ) {
+      res.editMatchType.push(RULE_MATCH_TYPE.RESPONSE_HEADERS);
+    }
     if (isValidArray(excludeDomain)) {
       res.editExcludeType.push('domain');
     }
@@ -97,6 +105,12 @@ export function getInput(rule: BasicRule) {
     }
     if (excludeResourceTypes) {
       res.editExcludeType.push('resourceType');
+    }
+    if (
+      isValidArray(excludeResponseHeaders) &&
+      isAllowFilterResponseHeaders(res.ruleType)
+    ) {
+      res.editExcludeType.push('responseHeaders');
     }
     if (regex || urlFilter) {
       // 旧规则未配置时沿用默认行为：忽略大小写（与 DNR 默认值一致）
@@ -190,6 +204,8 @@ export function getRuleFromInput(input: RuleInput): BasicRule {
     res.condition.responseHeaders = filterHeaderMatchInfo(
       condition.responseHeaders,
     );
+  } else {
+    delete res.condition.responseHeaders;
   }
   if (
     editExcludeType.includes('responseHeaders') &&
@@ -198,6 +214,8 @@ export function getRuleFromInput(input: RuleInput): BasicRule {
     res.condition.excludeResponseHeaders = filterHeaderMatchInfo(
       condition.excludeResponseHeaders,
     );
+  } else {
+    delete res.condition.excludeResponseHeaders;
   }
 
   if (res.encoding) {
