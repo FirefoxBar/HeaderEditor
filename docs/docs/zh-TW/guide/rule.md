@@ -16,7 +16,7 @@ HE 本身並不具備任何功能，它只是提供了管理和編寫規則的�
 * 正規表示式：
 	* 支援標準的JS正規表示式。例如你輸入的正規表示式是`str`，那麼，實際上，程式內部就會使用`new RegExp(str)`初始化正規表示式。
 	* 如果匹配規則是正規表示式，則修改結果（目前包括重新導向至）支援使用形似`$1`的佔位符。
-	* 在[Mozilla Developer Network](https://developer.mozilla.org/zh-TW/docs/Web/JavaScript/Reference/Global_Objects/RegExp)上了解更多關於正規表示式的內容。
+	* 在[Mozilla Developer Network](https://developer.mozilla.org/zh-TW/docs/Web/JavaScript/Guide/Regular_expressions)上了解更多關於正規表示式的內容。
 * URL Filter：[URL Filter 表達式](./url-filter)
 * 網址前綴：包括`https://`在內的網址前綴。
 * 域名：包含子域名在內的完整的域名。
