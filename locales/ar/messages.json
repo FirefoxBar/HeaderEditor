@@ -1,0 +1,657 @@
+{
+  "action": {
+    "message": "الإجراء"
+  },
+  "add": {
+    "message": "إضافة"
+  },
+  "advanced": {
+    "message": "متقدم"
+  },
+  "all_rules": {
+    "message": "جميع القواعد"
+  },
+  "append": {
+    "message": "إلحاق"
+  },
+  "apply": {
+    "message": "تطبيق"
+  },
+  "auto": {
+    "message": "تلقائي"
+  },
+  "auto_enable_modify_body": {
+    "message": "تم تفعيل تعديل محتوى الاستجابة تلقائيًا. يُرجى تعطيله يدويًا إن لم تكن بحاجة إليه."
+  },
+  "backup_list": {
+    "message": "قائمة النسخ الاحتياطية"
+  },
+  "basic_information": {
+    "message": "معلومات أساسية"
+  },
+  "batch_delete": {
+    "message": "حذف جماعي"
+  },
+  "batch_mode": {
+    "message": "عملية جماعية"
+  },
+  "browser_sync": {
+    "message": "مزامنة المتصفح"
+  },
+  "browser_version": {
+    "message": "إصدار المتصفح"
+  },
+  "cancel": {
+    "message": "إلغاء"
+  },
+  "case_sensitive": {
+    "message": "مراعاة حالة الأحرف"
+  },
+  "check_update": {
+    "message": "التحقق من وجود تحديثات"
+  },
+  "choose": {
+    "message": "اختيار"
+  },
+  "clone": {
+    "message": "استنساخ"
+  },
+  "cloud_backup": {
+    "message": "النسخ الاحتياطي السحابي"
+  },
+  "cloud_backup_at": {
+    "message": "آخر نسخة احتياطية في $date$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "cloud_no_backup": {
+    "message": "لا توجد نسخة احتياطية"
+  },
+  "cloud_over_limit": {
+    "message": "تم تجاوز الحد الأقصى لحجم النسخة الاحتياطية"
+  },
+  "code": {
+    "message": "الشيفرة"
+  },
+  "code_empty": {
+    "message": "لا يمكن ترك الشيفرة فارغة"
+  },
+  "common_mark": {
+    "message": "وسم كشائع"
+  },
+  "common_mark_tip": {
+    "message": "عند وسم أي قاعدة أو مجموعة كشائعة، ستظهر هنا"
+  },
+  "common_unmark": {
+    "message": "إزالة الوسم"
+  },
+  "copy_as_json": {
+    "message": "نسخ بصيغة JSON"
+  },
+  "copy_failed": {
+    "message": "فشل النسخ"
+  },
+  "copy_success": {
+    "message": "تم النسخ إلى الحافظة"
+  },
+  "created_time": {
+    "message": "وقت الإنشاء"
+  },
+  "dark_mode": {
+    "message": "الوضع الداكن"
+  },
+  "dark_mode_help": {
+    "message": "الوضع الداكن تجريبي. أعد تحميل الصفحة لرؤية التأثير."
+  },
+  "debug_mode_enable": {
+    "message": "تفعيل وضع التصحيح"
+  },
+  "debug_mode_enable_help": {
+    "message": "عند تفعيل وضع التصحيح، تُطبع السجلات في الصفحة الخلفية"
+  },
+  "delete": {
+    "message": "حذف"
+  },
+  "delete_confirm": {
+    "message": "هل تريد حذف هذه القواعد؟"
+  },
+  "delete_file_confirm": {
+    "message": "هل تريد حذف الملف «$name$»؟",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "delete_single_confirm": {
+    "message": "هل تريد حذف القاعدة «$rule$»؟",
+    "placeholders": {
+      "rule": {
+        "content": "$1"
+      }
+    }
+  },
+  "description": {
+    "message": "إدارة طلبات المتصفح"
+  },
+  "disable": {
+    "message": "تعطيل"
+  },
+  "display_common_header": {
+    "message": "عرض الترويسات الشائعة"
+  },
+  "display_common_header_help": {
+    "message": "عرض أسماء ترويسات الطلب والاستجابة الشائعة عند تعديل القواعد"
+  },
+  "do_not_show_again": {
+    "message": "عدم العرض مرة أخرى"
+  },
+  "download": {
+    "message": "تنزيل"
+  },
+  "download_local": {
+    "message": "تنزيل إلى الجهاز"
+  },
+  "download_rule": {
+    "message": "تنزيل القواعد"
+  },
+  "edge_upgrade_tip": {
+    "message": "ستُرقّى قناة متجر Edge إلى النسخة المبسّطة (Lite)"
+  },
+  "edit": {
+    "message": "تعديل"
+  },
+  "edit_on_options": {
+    "message": "التعديل في صفحة الخيارات"
+  },
+  "enable": {
+    "message": "تفعيل"
+  },
+  "enable_he": {
+    "message": "تفعيل Header Editor"
+  },
+  "encoding": {
+    "message": "الترميز"
+  },
+  "encoding_desc": {
+    "message": "لفك الترميز فقط"
+  },
+  "enter_group_name": {
+    "message": "يُرجى إدخال اسم المجموعة"
+  },
+  "env_info": {
+    "message": "معلومات البيئة"
+  },
+  "excludeRule": {
+    "message": "قاعدة الاستثناء"
+  },
+  "exec_function": {
+    "message": "دالة مخصصة"
+  },
+  "exec_normal": {
+    "message": "عادي"
+  },
+  "exec_type": {
+    "message": "نوع التنفيذ"
+  },
+  "execution": {
+    "message": "التنفيذ"
+  },
+  "export": {
+    "message": "تصدير"
+  },
+  "export_and_import": {
+    "message": "التصدير والاستيراد"
+  },
+  "export_filename": {
+    "message": "اسم ملف التصدير"
+  },
+  "export_success": {
+    "message": "تم التصدير بنجاح"
+  },
+  "extButtonTitle": {
+    "message": "Header Editor"
+  },
+  "extName": {
+    "message": "Header Editor"
+  },
+  "ext_version": {
+    "message": "إصدار الإضافة"
+  },
+  "feedback": {
+    "message": "الملاحظات"
+  },
+  "filename": {
+    "message": "اسم الملف"
+  },
+  "filesize": {
+    "message": "حجم الملف"
+  },
+  "filter_delete_saved": {
+    "message": "حذف $name$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "filter_rules": {
+    "message": "تصفية القواعد"
+  },
+  "filter_save_item": {
+    "message": "حفظ المرشِّح"
+  },
+  "filter_saved_list": {
+    "message": "المرشِّحات المحفوظة"
+  },
+  "group": {
+    "message": "مجموعة"
+  },
+  "headerName": {
+    "message": "اسم الترويسة"
+  },
+  "headerValue": {
+    "message": "قيمة الترويسة"
+  },
+  "header_append_not_allowed": {
+    "message": "الإلحاق غير مسموح به للترويسات التالية: $1",
+    "placeholders": {
+      "headers": {
+        "content": "$1"
+      }
+    }
+  },
+  "header_empty": {
+    "message": "لا يمكن ترك اسم الترويسة فارغًا"
+  },
+  "height": {
+    "message": "الارتفاع"
+  },
+  "help": {
+    "message": "المساعدة"
+  },
+  "ignore_case": {
+    "message": "تجاهل حالة الأحرف"
+  },
+  "import": {
+    "message": "استيراد"
+  },
+  "import_drop": {
+    "message": "عدم الاستيراد"
+  },
+  "import_function_warning_content": {
+    "message": "قد تحتوي الدوال المخصصة على شيفرة ضارة. يُرجى التحقق من أن المحتوى صادر عن ناشر موثوق أو من أنك راجعت محتوى الدالة."
+  },
+  "import_function_warning_title": {
+    "message": "يتضمن هذا الاستيراد دوال مخصصة"
+  },
+  "import_item_function_tooltip": {
+    "message": "تحتوي هذه القاعدة على دالة مخصصة، يُرجى فحص الشيفرة قبل الاستيراد. انقر لعرض الشيفرة."
+  },
+  "import_new": {
+    "message": "إضافة"
+  },
+  "import_override": {
+    "message": "استبدال الموجود"
+  },
+  "import_paste_json": {
+    "message": "لصق JSON"
+  },
+  "import_paste_json_placeholder": {
+    "message": "الصق محتوى JSON المُصدَّر هنا"
+  },
+  "import_success": {
+    "message": "تم الاستيراد بنجاح"
+  },
+  "include_header_in_custom_function": {
+    "message": "تضمين ترويسات الطلب في الدالة المخصصة"
+  },
+  "include_header_in_custom_function_help": {
+    "message": "تمرير ترويسات الطلب إلى الدالة المخصصة التي تعالج ترويسات الاستجابة. قد يقلل ذلك من الأداء."
+  },
+  "init_rule_failed": {
+    "message": "فشلت تهيئة القاعدة"
+  },
+  "lite_edit_tip": {
+    "message": "بعض الميزات غير مدعومة في النسخة المبسّطة"
+  },
+  "lite_not_support": {
+    "message": "هذه الميزة غير مدعومة في النسخة المبسّطة"
+  },
+  "local_file": {
+    "message": "ملف محلي"
+  },
+  "login": {
+    "message": "تسجيل الدخول"
+  },
+  "logout": {
+    "message": "تسجيل الخروج"
+  },
+  "logout_success": {
+    "message": "تم تسجيل الخروج بنجاح"
+  },
+  "manage": {
+    "message": "إدارة"
+  },
+  "manage_collapse_group": {
+    "message": "طيّ المجموعات افتراضيًا"
+  },
+  "marked_as_common": {
+    "message": "تم الوسم كشائع"
+  },
+  "matchRule": {
+    "message": "قواعد المطابقة"
+  },
+  "matchType": {
+    "message": "نوع المطابقة"
+  },
+  "match_all": {
+    "message": "الكل"
+  },
+  "match_domain": {
+    "message": "النطاق"
+  },
+  "match_method": {
+    "message": "الطريقة"
+  },
+  "match_prefix": {
+    "message": "بادئة الرابط"
+  },
+  "match_regexp": {
+    "message": "تعبير نمطي"
+  },
+  "match_resourceType": {
+    "message": "نوع المورد"
+  },
+  "match_rule_empty": {
+    "message": "لا يمكن ترك قاعدة المطابقة فارغة"
+  },
+  "match_url": {
+    "message": "الرابط"
+  },
+  "match_url_filter": {
+    "message": "مرشِّح الروابط"
+  },
+  "modify_body": {
+    "message": "تعديل محتوى الاستجابة"
+  },
+  "modify_body_help": {
+    "message": "السماح بتعديل محتوى الاستجابة. قد يقلل ذلك من الأداء."
+  },
+  "more_information": {
+    "message": "مزيد من المعلومات"
+  },
+  "move_down": {
+    "message": "نقل لأسفل"
+  },
+  "move_up": {
+    "message": "نقل لأعلى"
+  },
+  "name": {
+    "message": "الاسم"
+  },
+  "name_empty": {
+    "message": "لا يمكن ترك الاسم فارغًا"
+  },
+  "no_backup": {
+    "message": "لم يُعثر على نسخة احتياطية"
+  },
+  "no_update": {
+    "message": "لا توجد تحديثات متاحة"
+  },
+  "ok": {
+    "message": "حسنًا"
+  },
+  "options": {
+    "message": "الخيارات"
+  },
+  "override": {
+    "message": "استبدال"
+  },
+  "pack_up_or_unfurl": {
+    "message": "طيّ المجموعة/توسيعها"
+  },
+  "password": {
+    "message": "كلمة المرور"
+  },
+  "path": {
+    "message": "المسار"
+  },
+  "popupPanel": {
+    "message": "اللوحة المنبثقة"
+  },
+  "popup_rule_actions": {
+    "message": "إجراءات القواعد في اللوحة المنبثقة"
+  },
+  "quick_edit": {
+    "message": "تعديل سريع"
+  },
+  "redirectTo": {
+    "message": "إعادة التوجيه إلى"
+  },
+  "redirect_empty": {
+    "message": "لا يمكن ترك هدف إعادة التوجيه فارغًا"
+  },
+  "rename": {
+    "message": "إعادة تسمية"
+  },
+  "request_headers": {
+    "message": "ترويسات الطلب"
+  },
+  "request_stage": {
+    "message": "مرحلة الطلب"
+  },
+  "reset": {
+    "message": "إعادة تعيين"
+  },
+  "resourceType_csp_report": {
+    "message": "تقرير CSP (المحدد في ترويسة Content-Security-Policy)"
+  },
+  "resourceType_font": {
+    "message": "خطوط الويب"
+  },
+  "resourceType_image": {
+    "message": "الصور"
+  },
+  "resourceType_main_frame": {
+    "message": "الإطار الرئيسي (المستندات ذات المستوى الأعلى المحمّلة في علامة تبويب)"
+  },
+  "resourceType_media": {
+    "message": "الوسائط (الفيديو والصوت)"
+  },
+  "resourceType_object": {
+    "message": "Object (الموارد المحمّلة بعناصر <object> أو <embed>)"
+  },
+  "resourceType_other": {
+    "message": "أخرى"
+  },
+  "resourceType_ping": {
+    "message": "Ping (المحدد في سمة ping للرابط)"
+  },
+  "resourceType_script": {
+    "message": "السكربتات"
+  },
+  "resourceType_stylesheet": {
+    "message": "أوراق أنماط CSS"
+  },
+  "resourceType_sub_frame": {
+    "message": "الإطار الفرعي (المستندات المحمّلة في عناصر <iframe> أو <frame>)"
+  },
+  "resourceType_websocket": {
+    "message": "WebSocket"
+  },
+  "resourceType_xmlhttprequest": {
+    "message": "XMLHttpRequest / Fetch"
+  },
+  "response_content": {
+    "message": "محتوى الاستجابة"
+  },
+  "response_headers": {
+    "message": "ترويسات الاستجابة"
+  },
+  "ruleType": {
+    "message": "نوع القاعدة"
+  },
+  "rule_cancel": {
+    "message": "إلغاء الطلب"
+  },
+  "rule_history": {
+    "message": "تسجيل سجل القواعد تلقائيًا"
+  },
+  "rule_history_help": {
+    "message": "تسجيل سجل القواعد تلقائيًا في قائمة التبديل"
+  },
+  "rule_list": {
+    "message": "قائمة القواعد"
+  },
+  "rule_modifyReceiveBody": {
+    "message": "تعديل محتوى الاستجابة"
+  },
+  "rule_modifyReceiveHeader": {
+    "message": "تعديل ترويسة الاستجابة"
+  },
+  "rule_modifySendHeader": {
+    "message": "تعديل ترويسة الطلب"
+  },
+  "rule_redirect": {
+    "message": "إعادة توجيه الطلب"
+  },
+  "rule_redirectAtResponse": {
+    "message": "إعادة التوجيه عند الاستجابة"
+  },
+  "rule_sort": {
+    "message": "ترتيب القواعد"
+  },
+  "rule_sort_help": {
+    "message": "تُرتَّب القواعد مرة واحدة عند تحميل القائمة. أعد تحميل الصفحة لتطبيق التغييرات؛ فإضافة القواعد أو تعديلها لا يعيد ترتيب القائمة."
+  },
+  "rule_switch": {
+    "message": "تفعيل التبديل السريع للقواعد"
+  },
+  "rule_switch_help": {
+    "message": "استخدم القائمة لتبديل محتوى القاعدة"
+  },
+  "run_mode": {
+    "message": "وضع التشغيل"
+  },
+  "run_mode_auto": {
+    "message": "تلقائي"
+  },
+  "run_mode_dnr": {
+    "message": "declarativeNetRequest"
+  },
+  "run_mode_web_request": {
+    "message": "Web Request"
+  },
+  "save": {
+    "message": "حفظ"
+  },
+  "save_and_close": {
+    "message": "حفظ وإغلاق"
+  },
+  "save_to": {
+    "message": "حفظ في"
+  },
+  "saved": {
+    "message": "تم الحفظ"
+  },
+  "select_all": {
+    "message": "تحديد الكل/إلغاء تحديده"
+  },
+  "select_or_download": {
+    "message": "يُرجى الاستيراد من ملف محلي أو تنزيل القواعد"
+  },
+  "share": {
+    "message": "مشاركة"
+  },
+  "showQuickPreview": {
+    "message": "عرض المعاينة السريعة"
+  },
+  "show_backup": {
+    "message": "عرض النسخ الاحتياطية"
+  },
+  "show_rules_on_popup": {
+    "message": "عرض هذه القواعد في لوحة منبثقة"
+  },
+  "sort_added_asc": {
+    "message": "وقت الإضافة (الأقدم أولًا)"
+  },
+  "sort_added_desc": {
+    "message": "وقت الإضافة (الأحدث أولًا)"
+  },
+  "sort_groups": {
+    "message": "ترتيب المجموعات"
+  },
+  "sort_name_asc": {
+    "message": "الاسم من أ إلى ي"
+  },
+  "sort_name_desc": {
+    "message": "الاسم من ي إلى أ"
+  },
+  "stage_request": {
+    "message": "الطلب"
+  },
+  "stage_response": {
+    "message": "الاستجابة"
+  },
+  "suggested_group": {
+    "message": "المجموعة المقترحة"
+  },
+  "switch_empty": {
+    "message": "لا توجد قواعد للتبديل السريع"
+  },
+  "switch_success": {
+    "message": "تم التبديل بنجاح"
+  },
+  "switch_title": {
+    "message": "التبديل السريع"
+  },
+  "test_custom_code": {
+    "message": "اختبار الشيفرة المخصصة غير مدعوم"
+  },
+  "test_exclude": {
+    "message": "مستثنى"
+  },
+  "test_invalid_regexp": {
+    "message": "تعبير نمطي غير صالح"
+  },
+  "test_match": {
+    "message": "مطابق"
+  },
+  "test_mismatch": {
+    "message": "غير مطابق"
+  },
+  "test_url": {
+    "message": "اختبار (لا يُحفظ)"
+  },
+  "third_party_rules": {
+    "message": "قواعد الجهات الخارجية"
+  },
+  "ungrouped": {
+    "message": "غير مجمّع"
+  },
+  "update_available": {
+    "message": "تحديث الإضافة متاح"
+  },
+  "update_throttled": {
+    "message": "تم تجاوز حد معدل التحديث"
+  },
+  "upload": {
+    "message": "رفع"
+  },
+  "url_required": {
+    "message": "يُرجى إدخال رابط"
+  },
+  "username": {
+    "message": "اسم المستخدم"
+  },
+  "view": {
+    "message": "عرض"
+  },
+  "width": {
+    "message": "العرض"
+  }
+}
