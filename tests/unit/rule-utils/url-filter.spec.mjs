@@ -90,6 +90,25 @@ describe('rule-utils', () => {
           false,
         );
       });
+
+      it('should match the exact URL when combined with a left anchor', () => {
+        assert.strictEqual(
+          testUrlFilter('https://example.com/a', '|https://example.com/a|'),
+          true,
+        );
+        assert.strictEqual(
+          testUrlFilter('https://example.com/a', '||example.com/a|'),
+          true,
+        );
+        assert.strictEqual(
+          testUrlFilter('https://example.com/a/b', '|https://example.com/a|'),
+          false,
+        );
+        assert.strictEqual(
+          testUrlFilter('https://example.com/a?x=1', '||example.com/a|'),
+          false,
+        );
+      });
     });
 
     describe('domain anchor (||)', () => {
@@ -230,14 +249,14 @@ describe('rule-utils', () => {
         );
         assert.strictEqual(
           testUrlFilter('https://example.com', '||example.com|'),
-          false,
+          true,
         );
       });
 
       it('left and right anchor', () => {
         assert.strictEqual(
           testUrlFilter('https://example.com', '|https://example.com|'),
-          false,
+          true,
         );
         assert.strictEqual(
           testUrlFilter('https://example.com/', '|https://example.com|'),
