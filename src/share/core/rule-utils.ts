@@ -397,13 +397,7 @@ export function createUrlFilterRegex(
   }
 
   if (rightAnchor === '|') {
-    if (leftAnchor === '|') {
-      regex += '(?=[^a-zA-Z0-9_.%?#-/:])';
-    } else if (leftAnchor === '||') {
-      regex += '(?=[^a-zA-Z0-9_.%?#-/:])';
-    } else {
-      regex += '$';
-    }
+    regex += '$';
   }
 
   return new RegExp(regex, ignoreCase ? 'i' : '');

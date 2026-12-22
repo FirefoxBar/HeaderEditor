@@ -6,7 +6,8 @@ function testUrlFilter(url, filter) {
     return true;
   }
   const reg = createUrlFilterRegex(filter);
-  return reg.test(url);
+  // Browsers always send the normalized URL: https://example.com -> https://example.com/
+  return reg.test(new URL(url).href);
 }
 
 describe('rule-utils', () => {
@@ -88,6 +89,29 @@ describe('rule-utils', () => {
         assert.strictEqual(
           testUrlFilter('https://example.com/path', 'example.com|'),
           false,
+        );
+      });
+
+      it('should match the exact URL when combined with a left anchor', () => {
+        assert.strictEqual(
+          testUrlFilter('https://example.com/a', '|https://example.com/a|'),
+          true,
+        );
+        assert.strictEqual(
+          testUrlFilter('https://example.com/a', '||example.com/a|'),
+          true,
+        );
+        assert.strictEqual(
+          testUrlFilter('https://example.com/a/b', '|https://example.com/a|'),
+          false,
+        );
+        assert.strictEqual(
+          testUrlFilter('https://example.com/a?x=1', '||example.com/a|'),
+          false,
+        );
+        assert.strictEqual(
+          testUrlFilter('https://example.com/', '||example.com/|'),
+          true,
         );
       });
     });
