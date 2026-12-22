@@ -6,7 +6,8 @@ function testUrlFilter(url, filter) {
     return true;
   }
   const reg = createUrlFilterRegex(filter);
-  return reg.test(url);
+  // Browsers always send the normalized URL: https://example.com -> https://example.com/
+  return reg.test(new URL(url).href);
 }
 
 describe('rule-utils', () => {
@@ -107,6 +108,10 @@ describe('rule-utils', () => {
         assert.strictEqual(
           testUrlFilter('https://example.com/a?x=1', '||example.com/a|'),
           false,
+        );
+        assert.strictEqual(
+          testUrlFilter('https://example.com/', '||example.com/|'),
+          true,
         );
       });
     });
@@ -249,14 +254,14 @@ describe('rule-utils', () => {
         );
         assert.strictEqual(
           testUrlFilter('https://example.com', '||example.com|'),
-          true,
+          false,
         );
       });
 
       it('left and right anchor', () => {
         assert.strictEqual(
           testUrlFilter('https://example.com', '|https://example.com|'),
-          true,
+          false,
         );
         assert.strictEqual(
           testUrlFilter('https://example.com/', '|https://example.com|'),
